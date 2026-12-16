@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-05",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated route-lily reference), retrieve the exact shipping route fixture.",
+  "expected_answer": "route-orchid",
+  "relevant_source_ids": [
+    "CONV-05"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-05"
+  ]
+}

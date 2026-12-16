@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-10",
+  "scenario": "S2",
+  "prompt": "What email is sent by the consumer of the event emitted by Order Service when an order is confirmed?",
+  "expected_answer": "Order Confirmation Email",
+  "relevant_source_ids": [
+    "ARCH-02",
+    "ADR-10",
+    "CONV-20"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Order Service",
+      "predicate": "publishes",
+      "object": "Order Confirmed Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "consumes",
+      "object": "Order Confirmed Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "sends",
+      "object": "Order Confirmation Email"
+    }
+  ]
+}

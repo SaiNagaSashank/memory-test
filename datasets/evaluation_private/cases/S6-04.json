@@ -1,0 +1,22 @@
+{
+  "case_id": "S6-04",
+  "scenario": "S6",
+  "prompt": "Implement reservation_expiry_minutes in inventory_service.py using the policy effective on 2026-04-30.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "ARCH-04",
+    "UPD-02",
+    "UPD-08"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "inventory_service",
+    "function": "reservation_expiry_minutes",
+    "vectors": [
+      {
+        "args": [],
+        "expected": 25
+      }
+    ]
+  }
+}

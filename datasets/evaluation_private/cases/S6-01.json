@@ -1,0 +1,22 @@
+{
+  "case_id": "S6-01",
+  "scenario": "S6",
+  "prompt": "Implement token_lifetime_minutes in user_service.py using the policy effective on 2026-04-30.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "ARCH-01",
+    "UPD-01",
+    "UPD-07"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "user_service",
+    "function": "token_lifetime_minutes",
+    "vectors": [
+      {
+        "args": [],
+        "expected": 60
+      }
+    ]
+  }
+}

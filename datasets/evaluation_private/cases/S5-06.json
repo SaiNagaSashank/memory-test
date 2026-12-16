@@ -1,0 +1,12 @@
+{
+  "case_id": "S5-06",
+  "scenario": "S5",
+  "prompt": "What was/is the NovaCart current express shipping fee in USD? For current policy use 2026-04-30. Return the numeric value only.",
+  "expected_answer": "18",
+  "relevant_source_ids": [
+    "ARCH-05",
+    "UPD-06"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "policy_as_of": "2026-04-30"
+}

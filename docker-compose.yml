@@ -1,0 +1,75 @@
+name: agent-memory-eval
+
+x-neo4j: &neo4j
+  image: neo4j:5.26.12-community
+  mem_limit: 1536m
+  restart: unless-stopped
+  networks: [memory]
+  healthcheck:
+    test: [CMD-SHELL, "bash -c 'exec 3<>/dev/tcp/127.0.0.1/7474; printf \"GET / HTTP/1.0\\r\\n\\r\\n\" >&3; head -1 <&3 | grep -q 200'"]
+    interval: 30s
+    timeout: 10s
+    retries: 20
+    start_period: 90s
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    networks: [memory]
+    ports: ['127.0.0.1:16333:6333', '127.0.0.1:16334:6334']
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: [CMD-SHELL, "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333; printf \"GET /readyz HTTP/1.0\\r\\n\\r\\n\" >&3; head -1 <&3 | grep -q 200'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+  neo4j-cognee:
+    <<: *neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env.setup}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ['127.0.0.1:7474:7474', '127.0.0.1:7687:7687']
+    volumes: [neo4j-cognee-data:/data]
+  neo4j-graphiti:
+    <<: *neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${GRAPHITI_NEO4J_PASSWORD:?Set GRAPHITI_NEO4J_PASSWORD in .env.setup}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ['127.0.0.1:7475:7474', '127.0.0.1:7688:7687']
+    volumes: [neo4j-graphiti-data:/data]
+  seaweedfs:
+    # server starts the master, volume server, filer and S3 gateway together.
+    image: chrislusf/seaweedfs:4.57
+    command: ['server', '-dir=/data', '-ip=seaweedfs', '-master.volumeSizeLimitMB=1024', '-filer', '-s3', '-s3.port=8333', '-s3.config=/etc/seaweedfs/s3.json']
+    restart: unless-stopped
+    networks: [memory]
+    ports: ['127.0.0.1:18333:8333']
+    volumes:
+      - seaweed-data:/data
+      - ./infrastructure/filer.toml:/etc/seaweedfs/filer.toml:ro
+      - type: bind
+        source: ./infrastructure/s3.json
+        target: /etc/seaweedfs/s3.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && wget -q -O /dev/null http://127.0.0.1:8080/status && wget -q -O /dev/null http://127.0.0.1:8888/']
+      interval: 15s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+networks:
+  memory:
+    driver: bridge
+volumes:
+  qdrant-data:
+  neo4j-cognee-data:
+  neo4j-graphiti-data:
+  seaweed-data:

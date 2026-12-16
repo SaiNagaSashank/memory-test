@@ -1,0 +1,13 @@
+{
+  "case_id": "S5-08",
+  "scenario": "S5",
+  "prompt": "What was/is the NovaCart reservation expiry in minutes on 2026-04-04? For current policy use 2026-04-30. Return the numeric value only.",
+  "expected_answer": "20",
+  "relevant_source_ids": [
+    "ARCH-04",
+    "UPD-02",
+    "UPD-08"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "policy_as_of": "2026-04-04"
+}

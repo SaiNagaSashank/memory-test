@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-04",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated maple-stock reference), retrieve the exact inventory replay queue.",
+  "expected_answer": "maple-replay",
+  "relevant_source_ids": [
+    "CONV-04"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-04"
+  ]
+}

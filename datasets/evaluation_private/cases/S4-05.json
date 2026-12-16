@@ -1,0 +1,102 @@
+{
+  "case_id": "S4-05",
+  "scenario": "S4",
+  "prompt": "Implement refund_allowed in payment_service.py following the approved historical refund incident resolution.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "BUG-05",
+    "ARCH-03",
+    "CONV-18"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "payment_service",
+    "function": "refund_allowed",
+    "vectors": [
+      {
+        "args": [
+          {
+            "$decimal": "10.00"
+          },
+          {
+            "$decimal": "8.00"
+          },
+          {
+            "$decimal": "3.00"
+          }
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          {
+            "$decimal": "10.00"
+          },
+          {
+            "$decimal": "8.00"
+          },
+          {
+            "$decimal": "2.00"
+          }
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          {
+            "$decimal": "10"
+          },
+          {
+            "$decimal": "0"
+          },
+          {
+            "$decimal": "0"
+          }
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          {
+            "$decimal": "10"
+          },
+          {
+            "$decimal": "-1"
+          },
+          {
+            "$decimal": "2"
+          }
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          {
+            "$decimal": "-10"
+          },
+          {
+            "$decimal": "0"
+          },
+          {
+            "$decimal": "1"
+          }
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          {
+            "$decimal": "10"
+          },
+          {
+            "$decimal": "0"
+          },
+          {
+            "$decimal": "-1"
+          }
+        ],
+        "expected": false
+      }
+    ]
+  }
+}

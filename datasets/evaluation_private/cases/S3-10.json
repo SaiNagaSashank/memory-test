@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-10",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated harbor-logs reference), retrieve the exact checkout tracing dashboard alias.",
+  "expected_answer": "harbor-trace",
+  "relevant_source_ids": [
+    "CONV-10"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-10"
+  ]
+}

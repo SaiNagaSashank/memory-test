@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-06",
+  "scenario": "S2",
+  "prompt": "What email is sent by the consumer of the event emitted when User Service registers a user?",
+  "expected_answer": "Welcome Email",
+  "relevant_source_ids": [
+    "ARCH-01",
+    "ADR-06",
+    "CONV-16"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "User Service",
+      "predicate": "publishes",
+      "object": "User Registered Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "consumes",
+      "object": "User Registered Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "sends",
+      "object": "Welcome Email"
+    }
+  ]
+}

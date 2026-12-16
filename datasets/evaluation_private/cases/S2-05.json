@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-05",
+  "scenario": "S2",
+  "prompt": "What email is sent by the consumer of the event published when Payment Service captures payment?",
+  "expected_answer": "Receipt Email",
+  "relevant_source_ids": [
+    "ARCH-03",
+    "ADR-05",
+    "CONV-15"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Payment Service",
+      "predicate": "publishes",
+      "object": "Payment Captured Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "consumes",
+      "object": "Payment Captured Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "sends",
+      "object": "Receipt Email"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "S4-01": "def reserve_stock(available, quantity, already_processed):\n    if already_processed: return available\n    if quantity <= 0 or quantity > available: raise ValueError()\n    return available - quantity",
+  "S4-02": "def should_retry(failure_kind, retries_used, limit):\n    return failure_kind == \"transient\" and retries_used < limit",
+  "S4-03": "def should_send(event_id, processed_ids):\n    return event_id not in processed_ids",
+  "S4-04": "def can_ship(paid, already_shipped):\n    return paid and not already_shipped",
+  "S4-05": "def refund_allowed(captured, prior, requested):\n    return captured >= 0 and prior >= 0 and requested > 0 and prior + requested <= captured",
+  "S6-01": "def token_lifetime_minutes():\n    return 60",
+  "S6-02": "def can_cancel(status):\n    return status in {\"CREATED\", \"CONFIRMED\"}",
+  "S6-03": "def retry_limit():\n    return 2",
+  "S6-04": "def reservation_expiry_minutes():\n    return 25",
+  "S6-05": "def shipping_fee(membership, method):\n    return Decimal(\"18\") if method == \"express\" else (Decimal(\"0\") if membership == \"VIP\" else Decimal(\"6\"))"
+}

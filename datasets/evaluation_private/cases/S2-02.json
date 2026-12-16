@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-02",
+  "scenario": "S2",
+  "prompt": "Starting at Order Service, which sandbox gateway adapter is reached through Payment Service and Payment Gateway?",
+  "expected_answer": "Gateway Adapter Quartz",
+  "relevant_source_ids": [
+    "ARCH-02",
+    "ADR-02",
+    "CONV-12"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Order Service",
+      "predicate": "invokes",
+      "object": "Payment Service"
+    },
+    {
+      "subject": "Payment Service",
+      "predicate": "invokes",
+      "object": "Payment Gateway"
+    },
+    {
+      "subject": "Payment Gateway",
+      "predicate": "uses",
+      "object": "Gateway Adapter Quartz"
+    }
+  ]
+}

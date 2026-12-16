@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-08",
+  "scenario": "S2",
+  "prompt": "What SMS is sent by the consumer of the shipment status event published by Shipping Service?",
+  "expected_answer": "Tracking SMS",
+  "relevant_source_ids": [
+    "ARCH-05",
+    "ADR-08",
+    "CONV-18"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Shipping Service",
+      "predicate": "publishes",
+      "object": "Shipment Status Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "consumes",
+      "object": "Shipment Status Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "sends",
+      "object": "Tracking SMS"
+    }
+  ]
+}

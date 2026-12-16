@@ -1,0 +1,25 @@
+{
+  "case_id": "S2-01",
+  "scenario": "S2",
+  "prompt": "Which customer attribute does Shipping use via User Service to determine free standard delivery?",
+  "expected_answer": "Membership Level",
+  "relevant_source_ids": [
+    "ARCH-01",
+    "ARCH-05",
+    "ADR-01",
+    "CONV-11"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Shipping Service",
+      "predicate": "reads",
+      "object": "Membership Level"
+    },
+    {
+      "subject": "Customer Profile",
+      "predicate": "contains",
+      "object": "Membership Level"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "S4-01",
+  "scenario": "S4",
+  "prompt": "Implement reserve_stock in inventory_service.py following the approved historical reservation incident resolution.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "BUG-01",
+    "BUG-09",
+    "ARCH-04",
+    "CONV-14"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "inventory_service",
+    "function": "reserve_stock",
+    "vectors": [
+      {
+        "args": [
+          10,
+          3,
+          true
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          10,
+          3,
+          false
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          2,
+          3,
+          false
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "args": [
+          10,
+          0,
+          false
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "args": [
+          10,
+          -1,
+          false
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  }
+}

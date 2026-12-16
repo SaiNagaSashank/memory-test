@@ -1,0 +1,49 @@
+{
+  "case_id": "S4-03",
+  "scenario": "S4",
+  "prompt": "Implement should_send in notification_service.py following the historical replay incident resolution.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "BUG-03",
+    "ARCH-06",
+    "CONV-19"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "notification_service",
+    "function": "should_send",
+    "vectors": [
+      {
+        "args": [
+          "evt1",
+          {
+            "$set": [
+              "evt1"
+            ]
+          }
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "evt2",
+          {
+            "$set": [
+              "evt1"
+            ]
+          }
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "evt1",
+          {
+            "$set": []
+          }
+        ],
+        "expected": true
+      }
+    ]
+  }
+}

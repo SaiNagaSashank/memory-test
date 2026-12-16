@@ -1,0 +1,278 @@
+# Task: Initialize the Agent Memory Evaluation POC
+
+## Objective
+
+Set up the initial development environment and infrastructure for a comparative evaluation of three open-source agent memory frameworks: Cognee, Mem0 and Graphiti.
+
+We will implement this project incrementally. Complete only the initial setup described below. Do not proceed to subsequent implementation phases without explicit approval.
+
+## 1. Finalized technology stack
+
+| Component | Technology |
+|---|---|
+| Memory framework 1 | Cognee OSS |
+| Memory framework 2 | Mem0 OSS |
+| Memory framework 3 | Graphiti OSS |
+| Agent harness | OpenCode |
+| LLM provider | AWS Bedrock |
+| LLM model ID | `nvidia.nemotron-super-3-120b` |
+| Embedding model | `amazon.titan-embed-text-v2:0` |
+| Embedding dimensions | 1024 |
+| Vector database | Qdrant |
+| Graph database | Neo4j Community Edition |
+| Object store | SeaweedFS with S3-compatible API |
+| Evaluation database | SQLite |
+| Dashboard | Streamlit |
+| Charts | Plotly |
+| Graph visualization | PyVis |
+| Programming language | Python |
+| Container management | Docker Compose |
+
+Use only open-source editions of the memory frameworks.
+
+## 2. Inspect the existing environment
+
+Before making changes:
+
+- Inspect the current project directory and existing files.
+- Detect the operating system and CPU architecture.
+- Check installed Python, pip, Docker, Docker Compose, Node.js, AWS CLI, Git and OpenCode versions.
+- Identify missing dependencies.
+- Verify current official installation documentation and package compatibility.
+- Do not reinstall compatible tools unnecessarily.
+- Preserve all existing project files.
+- Do not request administrator privileges or make destructive changes without approval.
+
+## 3. Create a Python virtual environment
+
+Create a virtual environment named `.venv` inside the current project directory.
+
+- Prefer Python 3.11 if compatible with all three memory frameworks.
+- Verify the supported Python versions before selecting one.
+- Install dependencies only inside the virtual environment.
+- Upgrade pip, setuptools and wheel where appropriate.
+- Verify that the correct Python interpreter is being used.
+- Do not install Python packages globally.
+
+If the memory frameworks have incompatible dependencies, document the conflict and propose isolated environments rather than forcing incompatible versions.
+
+## 4. Install Python dependencies
+
+Install and validate the required packages for:
+
+- `cognee`
+- `mem0ai`
+- `graphiti-core`
+- `boto3`
+- `qdrant-client`
+- `neo4j`
+- `streamlit`
+- `plotly`
+- `pyvis`
+- `pandas`
+- `numpy`
+- `python-dotenv`
+- `pydantic`
+- `pytest`
+- `httpx`
+- `tenacity`
+- `rich`
+
+Verify package names and supported versions using official documentation.
+
+Generate a reproducible `requirements.txt` with compatible versions.
+
+Run dependency consistency checks and verify package imports. Do not ignore dependency conflicts.
+
+Use Python's built-in SQLite support.
+
+## 5. Install OpenCode
+
+- Check whether OpenCode is already installed.
+- If missing, follow its official installation instructions for the detected operating system.
+- Verify the installed version and CLI availability.
+- Check whether the installed version supports AWS Bedrock.
+- Do not install memory plugins or implement memory integration yet.
+
+## 6. Configure Docker infrastructure
+
+Create a `docker-compose.yml` containing the following services:
+
+### Qdrant
+
+- Use a verified, compatible Docker image.
+- Expose REST and gRPC endpoints.
+- Configure persistent storage.
+- Configure health checks.
+- Support separate collections for different memory frameworks where applicable.
+
+### Neo4j
+
+- Use Neo4j Community Edition.
+- Expose the browser and Bolt endpoints.
+- Configure authentication securely.
+- Configure persistent storage.
+- Configure health checks.
+- Plan for isolation between Cognee and Graphiti. Do not assume Community Edition supports multiple independent databases.
+
+### SeaweedFS
+
+- Configure the required master, volume, filer and S3 gateway components.
+- Enable the S3-compatible API.
+- Configure persistent storage.
+- Configure S3 authentication.
+- Configure health checks.
+- Verify connectivity through boto3.
+
+### General Docker requirements
+
+- Use a dedicated Docker network.
+- Pin compatible image versions instead of relying on `latest`.
+- Use persistent volumes.
+- Bind exposed ports to localhost where possible.
+- Check for existing port conflicts.
+- Configure appropriate restart policies.
+- Do not delete existing containers or volumes.
+- Avoid unnecessary infrastructure components.
+
+Do not assume every framework supports Qdrant or Neo4j natively. Document any compatibility limitations for the next phase.
+
+## 7. Environment configuration
+
+Create a `.env.example` containing placeholders for:
+
+- AWS region and optional AWS profile.
+- Bedrock LLM model ID.
+- Bedrock embedding model ID.
+- Embedding dimensions.
+- Qdrant connection settings.
+- Neo4j connection and authentication settings.
+- SeaweedFS S3 endpoint and credentials.
+- SQLite database path.
+- Application logging settings.
+
+Use the standard AWS credential provider chain.
+
+Never hardcode actual credentials, print secrets in logs or commit credentials to Git.
+
+Do not overwrite an existing `.env` file.
+
+Create or update `.gitignore` to exclude secrets, virtual environments, runtime data, database files, logs and generated caches.
+
+## 8. Initial directory structure
+
+Create the following structure while preserving any existing files:
+
+```
+project-root/
+├── .venv/
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── requirements.txt
+├── README.md
+├── configs/
+├── datasets/
+├── infrastructure/
+├── scripts/
+├── src/
+│   ├── providers/
+│   ├── harness/
+│   ├── storage/
+│   └── evaluation/
+├── dashboard/
+├── tests/
+├── results/
+└── logs/
+```
+
+Create empty directories or placeholders only for future implementation components.
+
+The NovaCart synthetic evaluation dataset has already been generated. If it exists in the project, preserve it without modification.
+
+Never ingest private evaluation ground truth into any memory framework.
+
+## 9. Infrastructure verification
+
+Create a reusable `scripts/verify_setup.py` script.
+
+The script should validate:
+
+- Python virtual environment.
+- Required Python package imports.
+- Dependency consistency.
+- Docker container availability.
+- Qdrant connectivity.
+- Neo4j connectivity using a simple read query.
+- SeaweedFS S3 connectivity using temporary bucket/object operations and cleanup.
+- SQLite connectivity.
+- OpenCode CLI availability.
+- AWS Bedrock authentication and model connectivity.
+
+If valid AWS credentials are already available, perform one minimal LLM invocation and one embedding invocation.
+
+Verify that the embedding response contains exactly 1024 dimensions.
+
+If credentials or model access are unavailable, report the blocker without attempting to create credentials or change AWS permissions.
+
+Do not mark skipped or unexecuted checks as successful.
+
+## 10. Documentation
+
+Create a README containing:
+
+- Prerequisites.
+- Virtual environment activation instructions.
+- Dependency installation instructions.
+- Environment variable configuration.
+- Docker startup and shutdown commands.
+- Infrastructure endpoints.
+- Setup verification commands.
+- Known compatibility issues.
+- Troubleshooting instructions.
+
+## 11. Acceptance criteria
+
+The initial setup is complete only when the following have been verified or explicitly reported as blocked:
+
+- Virtual environment created.
+- Python dependencies installed and validated.
+- OpenCode available.
+- Docker infrastructure running.
+- Qdrant reachable.
+- Neo4j reachable.
+- SeaweedFS reachable through its S3 API.
+- SQLite operational.
+- Bedrock LLM accessible.
+- Bedrock embedding model accessible.
+- Embedding dimensions verified.
+- Setup documented and reproducible.
+
+## 12. Strict scope restrictions
+
+Do not implement:
+
+- Cognee, Mem0 or Graphiti provider adapters.
+- Memory ingestion pipelines.
+- OpenCode memory integration.
+- Evaluation metrics.
+- Benchmark execution.
+- Streamlit dashboard functionality.
+- Synthetic dataset generation.
+
+Do not replace any finalized technology without explaining the compatibility issue and obtaining approval.
+
+## 13. Final report
+
+After execution, provide:
+
+1. Files and directories created or modified.
+2. Installed dependency versions.
+3. Docker container status.
+4. Connectivity verification results.
+5. Compatibility issues and unresolved blockers.
+6. Commands required to reproduce the setup.
+
+Report actual execution results. Do not fabricate successful installations or connectivity checks.
+
+Stop after completing the initial setup and wait for further instructions.

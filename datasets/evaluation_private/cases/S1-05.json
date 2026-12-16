@@ -1,0 +1,10 @@
+{
+  "case_id": "S1-05",
+  "scenario": "S1",
+  "prompt": "What is the exact NovaCart shipping route fixture agreed in our historical sessions?",
+  "expected_answer": "route-orchid",
+  "relevant_source_ids": [
+    "CONV-05"
+  ],
+  "as_of": "2026-04-30T23:59:59Z"
+}

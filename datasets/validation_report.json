@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source_counts": {
+    "architecture": 6,
+    "conversations": 20,
+    "decisions": 10,
+    "bugs": 10,
+    "updates": 10,
+    "distractors": 15
+  },
+  "total_memory_sources": 71,
+  "starter_modules": 6,
+  "evaluation_cases": 50,
+  "scenario_counts": {
+    "S1": 10,
+    "S2": 10,
+    "S3": 10,
+    "S4": 5,
+    "S5": 10,
+    "S6": 5
+  },
+  "reference_coding_cases_passed": 10,
+  "reference_test_vectors_passed": 34,
+  "unmodified_starter_cases_expected_failure": 10,
+  "checks": [
+    "source counts and unique IDs",
+    "source hashes and case references",
+    "original architecture byte preservation",
+    "recall and distractor expected facts present",
+    "relationship assertions supported by referenced records",
+    "temporal update chains and independently reconstructed answers",
+    "Python syntax and function names",
+    "reference implementation execution",
+    "unmodified starter failures"
+  ],
+  "limitations": [
+    "No live provider or OpenCode runs performed",
+    "No dashboard or provider integration included",
+    "Semantic source relevance and native graph mappings require review during benchmark"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "S6-02",
+  "scenario": "S6",
+  "prompt": "Implement can_cancel in order_service.py for the documented supported statuses using the current policy.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "ARCH-02",
+    "BUG-08"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "order_service",
+    "function": "can_cancel",
+    "vectors": [
+      {
+        "args": [
+          "CREATED"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "CONFIRMED"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "SHIPPED"
+        ],
+        "expected": false
+      }
+    ]
+  }
+}

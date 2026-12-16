@@ -1,0 +1,10 @@
+{
+  "case_id": "S1-04",
+  "scenario": "S1",
+  "prompt": "What is the exact NovaCart inventory replay queue agreed in our historical sessions?",
+  "expected_answer": "maple-replay",
+  "relevant_source_ids": [
+    "CONV-04"
+  ],
+  "as_of": "2026-04-30T23:59:59Z"
+}

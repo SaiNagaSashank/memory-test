@@ -1,0 +1,10 @@
+{
+  "case_id": "S1-02",
+  "scenario": "S1",
+  "prompt": "What is the exact NovaCart order reconciliation report agreed in our historical sessions?",
+  "expected_answer": "amber-ledger",
+  "relevant_source_ids": [
+    "CONV-02"
+  ],
+  "as_of": "2026-04-30T23:59:59Z"
+}

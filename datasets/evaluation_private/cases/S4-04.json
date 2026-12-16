@@ -1,0 +1,46 @@
+{
+  "case_id": "S4-04",
+  "scenario": "S4",
+  "prompt": "Implement can_ship in shipping_service.py following the historical shipment incident resolution.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "BUG-04",
+    "ARCH-05",
+    "CONV-15"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "shipping_service",
+    "function": "can_ship",
+    "vectors": [
+      {
+        "args": [
+          false,
+          false
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          true,
+          false
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          true,
+          true
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          false,
+          true
+        ],
+        "expected": false
+      }
+    ]
+  }
+}

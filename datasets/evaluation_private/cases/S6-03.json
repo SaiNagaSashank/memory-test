@@ -1,0 +1,22 @@
+{
+  "case_id": "S6-03",
+  "scenario": "S6",
+  "prompt": "Implement retry_limit in payment_service.py using the policy effective on 2026-04-30.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "ARCH-03",
+    "UPD-03",
+    "UPD-10"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "payment_service",
+    "function": "retry_limit",
+    "vectors": [
+      {
+        "args": [],
+        "expected": 2
+      }
+    ]
+  }
+}

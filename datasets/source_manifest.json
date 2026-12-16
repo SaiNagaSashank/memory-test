@@ -1,0 +1,570 @@
+[
+  {
+    "source_id": "ARCH-01",
+    "category": "architecture",
+    "path": "memory_sources/architecture/001_user_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "User Service — Architecture Specification",
+    "sha256": "5e00832b412b61652a675717d38df81282ababe6d78ca97fadd097ab7515acc6"
+  },
+  {
+    "source_id": "ARCH-02",
+    "category": "architecture",
+    "path": "memory_sources/architecture/002_order_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "Order Service — Architecture Specification",
+    "sha256": "59f7c85fc14c7dead8dbc9dc2588be04b29a7ae8fc9978421752d680717902ac"
+  },
+  {
+    "source_id": "ARCH-03",
+    "category": "architecture",
+    "path": "memory_sources/architecture/003_payment_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "Payment Service — Architecture Specification",
+    "sha256": "cc13178f375eab3d347c730f3ff7c5fa3e8ec8d0fcf9bdd75ea1786fafc777cd"
+  },
+  {
+    "source_id": "ARCH-04",
+    "category": "architecture",
+    "path": "memory_sources/architecture/004_inventory_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "Inventory Service — Architecture Specification",
+    "sha256": "427c7c2b02aac2826efa414508b7852d20704714344407c1ce819455a0072db2"
+  },
+  {
+    "source_id": "ARCH-05",
+    "category": "architecture",
+    "path": "memory_sources/architecture/005_shipping_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "Shipping Service — Architecture Specification",
+    "sha256": "cb2981fca8e864a79e22354aa858f5886532470cde3542f514174f77685d8b6f"
+  },
+  {
+    "source_id": "ARCH-06",
+    "category": "architecture",
+    "path": "memory_sources/architecture/006_notification_service.md",
+    "recorded_at": "2026-01-05T12:00:00Z",
+    "title": "Notification Service — Architecture Specification",
+    "sha256": "66dec926795c13824fbc429b853ed9a2ecd889de4a62de067bcd950eafc81300"
+  },
+  {
+    "source_id": "CONV-01",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-01.md",
+    "recorded_at": "2026-01-06T12:00:00Z",
+    "title": "Identity handoff",
+    "sha256": "52452693a97be6012c68b1d0ae30c77e2457640fc1dfc8b552d125f5cd8fd5dc"
+  },
+  {
+    "source_id": "CONV-02",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-02.md",
+    "recorded_at": "2026-01-07T12:00:00Z",
+    "title": "Order handoff",
+    "sha256": "4a63c681c078df30273e58a2f2e2f583a73b919fac8b9387fda244ef0aaa176e"
+  },
+  {
+    "source_id": "CONV-03",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-03.md",
+    "recorded_at": "2026-01-08T12:00:00Z",
+    "title": "Payment handoff",
+    "sha256": "7d38af85a25160044e70e150f904aed2ae492d34a6634b3364223cc4f8ca5f8b"
+  },
+  {
+    "source_id": "CONV-04",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-04.md",
+    "recorded_at": "2026-01-09T12:00:00Z",
+    "title": "Inventory handoff",
+    "sha256": "1fe1b756daaa6711da35da21e88777b1cd69187516856721da78a16f67f2d988"
+  },
+  {
+    "source_id": "CONV-05",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-05.md",
+    "recorded_at": "2026-01-10T12:00:00Z",
+    "title": "Shipping handoff",
+    "sha256": "25a538296e17a6bcdeed9e400cb9bcdb1439ba56bb122aa52b54b473ecd471a7"
+  },
+  {
+    "source_id": "CONV-06",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-06.md",
+    "recorded_at": "2026-01-11T12:00:00Z",
+    "title": "Notification handoff",
+    "sha256": "2d52d11491e0bd078ed8d67f29662b66f598b1978ad32dab5dbe4636ac68922e"
+  },
+  {
+    "source_id": "CONV-07",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-07.md",
+    "recorded_at": "2026-01-12T12:00:00Z",
+    "title": "Developer preference",
+    "sha256": "47f8111b613826f383c04a2d1b09367b9538a29f3a937447224d69c4dab7cb77"
+  },
+  {
+    "source_id": "CONV-08",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-08.md",
+    "recorded_at": "2026-01-13T12:00:00Z",
+    "title": "Incident drill",
+    "sha256": "8571b5e93fe953d7d6f44f6154878d008c6fe5c128343faf57ddaf45ad642402"
+  },
+  {
+    "source_id": "CONV-09",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-09.md",
+    "recorded_at": "2026-01-14T12:00:00Z",
+    "title": "Release coordination",
+    "sha256": "5ae042f8d328c8127c4495d7dec3d57abb907c9967d73db25341b9721be3bc2d"
+  },
+  {
+    "source_id": "CONV-10",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-10.md",
+    "recorded_at": "2026-01-15T12:00:00Z",
+    "title": "Observability handoff",
+    "sha256": "46a7f84a26fb1f3e62dc64b7669a8e33796a57ff93233b4266d2498af8a11ea6"
+  },
+  {
+    "source_id": "CONV-11",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-11.md",
+    "recorded_at": "2026-01-16T12:00:00Z",
+    "title": "Identity discussion",
+    "sha256": "f1ece0b481b70d8fb39e6f35d9c658c4682f3a7835e2c34557607ef4c28eb564"
+  },
+  {
+    "source_id": "CONV-12",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-12.md",
+    "recorded_at": "2026-01-17T12:00:00Z",
+    "title": "Order discussion",
+    "sha256": "182ee52024eb6e517a4f7972717d0f68c2b1ff8626704a5f16d0ce953e495f03"
+  },
+  {
+    "source_id": "CONV-13",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-13.md",
+    "recorded_at": "2026-01-18T12:00:00Z",
+    "title": "Payment discussion",
+    "sha256": "b79f86e6c8fae4eef1964da37c06898d42da6ef41570ab8b22705c8ba1683541"
+  },
+  {
+    "source_id": "CONV-14",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-14.md",
+    "recorded_at": "2026-01-19T12:00:00Z",
+    "title": "Inventory discussion",
+    "sha256": "56c1484c801343879d4a9672e57691bc9c4fe8fc2ff60eb32a5135a27073b3a6"
+  },
+  {
+    "source_id": "CONV-15",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-15.md",
+    "recorded_at": "2026-01-20T12:00:00Z",
+    "title": "Shipping discussion",
+    "sha256": "fee530ba42548709fe69e900e315103504056656af11e40a9e925d1211090aff"
+  },
+  {
+    "source_id": "CONV-16",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-16.md",
+    "recorded_at": "2026-01-21T12:00:00Z",
+    "title": "Notification discussion",
+    "sha256": "00e16957c6f9179822bd0b4a80eac669327961a9af033d125bfe86ff2a67d95b"
+  },
+  {
+    "source_id": "CONV-17",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-17.md",
+    "recorded_at": "2026-01-22T12:00:00Z",
+    "title": "Testing boundaries",
+    "sha256": "e37446af3549661134260e6e8bcbbe234bb649f792216a06736157df49a04f7f"
+  },
+  {
+    "source_id": "CONV-18",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-18.md",
+    "recorded_at": "2026-01-23T12:00:00Z",
+    "title": "Money discussion",
+    "sha256": "b5286c405a1b9a946c2fd51028d54b31d8f90f18e3dd5c4ba20192cace65c19d"
+  },
+  {
+    "source_id": "CONV-19",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-19.md",
+    "recorded_at": "2026-01-24T12:00:00Z",
+    "title": "Event discussion",
+    "sha256": "53d007544a7106674e2ad0a92ab4719ad0a4a7cac0048c798bd45a33e2edbe79"
+  },
+  {
+    "source_id": "CONV-20",
+    "category": "conversations",
+    "path": "memory_sources/conversations/conv-20.md",
+    "recorded_at": "2026-01-25T12:00:00Z",
+    "title": "Release process",
+    "sha256": "e6883e83d403fff2d9429a93d067f2e59a77ac3fef662e42e4b41ca0e42de34a"
+  },
+  {
+    "source_id": "ADR-01",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-01.md",
+    "recorded_at": "2026-02-01T12:00:00Z",
+    "title": "Identity boundary",
+    "sha256": "2ebd3a6fc918702854cc43422474b3a55347b0da78c1067e9988372ca619a3a5"
+  },
+  {
+    "source_id": "ADR-02",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-02.md",
+    "recorded_at": "2026-02-02T12:00:00Z",
+    "title": "Checkout payment path",
+    "sha256": "b299f4c514f6395ea037821d384f11eac6b5b8f983ac32db1e25f2e42823b310"
+  },
+  {
+    "source_id": "ADR-03",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-03.md",
+    "recorded_at": "2026-02-03T12:00:00Z",
+    "title": "Reservation locking path",
+    "sha256": "a55d0f53f3a9dddf6f5b748fe2e68a60eda5973f71766765a9a2109cde6c4392"
+  },
+  {
+    "source_id": "ADR-04",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-04.md",
+    "recorded_at": "2026-02-04T12:00:00Z",
+    "title": "Fulfillment path",
+    "sha256": "9a443c1614ee860f15dd0cbbf49c8700d87be8bae92480420d68cdf554c7a487"
+  },
+  {
+    "source_id": "ADR-05",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-05.md",
+    "recorded_at": "2026-02-05T12:00:00Z",
+    "title": "Notification delivery path",
+    "sha256": "49f4e86947d0a8b5b456652d048b8f0da2ce097ce724a697d63debc020f85e54"
+  },
+  {
+    "source_id": "ADR-06",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-06.md",
+    "recorded_at": "2026-02-06T12:00:00Z",
+    "title": "Registration delivery path",
+    "sha256": "cba67fbc41905b60af8848bff7b3174793ff88a84baf073a98652ca74d82b803"
+  },
+  {
+    "source_id": "ADR-07",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-07.md",
+    "recorded_at": "2026-02-07T12:00:00Z",
+    "title": "Stock alert path",
+    "sha256": "f969550b6d03f1964b67d9ceb7b86b41c90044ffb7cfab39de9903f25bab9f82"
+  },
+  {
+    "source_id": "ADR-08",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-08.md",
+    "recorded_at": "2026-02-08T12:00:00Z",
+    "title": "Shipment notification path",
+    "sha256": "df23ff081e61c0792cf04848d7adfcd8d1de734838ba0c449e8a02140e8d8184"
+  },
+  {
+    "source_id": "ADR-09",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-09.md",
+    "recorded_at": "2026-02-09T12:00:00Z",
+    "title": "Cancellation compensation path",
+    "sha256": "125357a9c0ed291b50188d68a6774e1ff7165fbbcda68cc1787c8bf7323770ce"
+  },
+  {
+    "source_id": "ADR-10",
+    "category": "decisions",
+    "path": "memory_sources/decisions/adr-10.md",
+    "recorded_at": "2026-02-10T12:00:00Z",
+    "title": "Order lifecycle messaging path",
+    "sha256": "46c12474c2759a8e17d4b99adc3a7b5f3f403f19eb4a5249cb154b229c281883"
+  },
+  {
+    "source_id": "BUG-01",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-01.md",
+    "recorded_at": "2026-03-01T12:00:00Z",
+    "title": "Duplicate reservation decrement",
+    "sha256": "6d33f8824fd398ef14bebc2f60825423648e1233456a6cea75fff41592198953"
+  },
+  {
+    "source_id": "BUG-02",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-02.md",
+    "recorded_at": "2026-03-02T12:00:00Z",
+    "title": "Retrying permanent declines",
+    "sha256": "eb53a41a8ad109dd1abf4101ba03a9ef5911bb73d27084b88c2ca8d5f55bf7f8"
+  },
+  {
+    "source_id": "BUG-03",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-03.md",
+    "recorded_at": "2026-03-03T12:00:00Z",
+    "title": "Double notification on replay",
+    "sha256": "b191ca22ff067f9c53f432c85bfb39dac729619bf5363e4832020a40fc7b9c5c"
+  },
+  {
+    "source_id": "BUG-04",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-04.md",
+    "recorded_at": "2026-03-04T12:00:00Z",
+    "title": "Shipment before payment",
+    "sha256": "73179bff75a7f9b909b19ac15920122167dcc39ceb56ee1d1772f99cd53ddf8a"
+  },
+  {
+    "source_id": "BUG-05",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-05.md",
+    "recorded_at": "2026-03-05T12:00:00Z",
+    "title": "Incorrect refund calculation",
+    "sha256": "77a8bd8d8ecb13695142b6c1813a4707eaa14d6279156a779d104b72640b58c3"
+  },
+  {
+    "source_id": "BUG-06",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-06.md",
+    "recorded_at": "2026-03-06T12:00:00Z",
+    "title": "Logging passwords",
+    "sha256": "413a94d5f34fa295183bd93d15d08de9d50a178106113463d6aa7c38c6320a4f"
+  },
+  {
+    "source_id": "BUG-07",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-07.md",
+    "recorded_at": "2026-03-07T12:00:00Z",
+    "title": "Failed checkout leaked stock",
+    "sha256": "c329420210344e0e2dd070bb613b254ba5461a0aae8af530e969a11f2d2fcd28"
+  },
+  {
+    "source_id": "BUG-08",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-08.md",
+    "recorded_at": "2026-03-08T12:00:00Z",
+    "title": "Cancellation after shipment",
+    "sha256": "f2c3b9ee80b8b3cf9e1d34d62ede7e9bd2882c3eaac73023570565a65d3a20be"
+  },
+  {
+    "source_id": "BUG-09",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-09.md",
+    "recorded_at": "2026-03-09T12:00:00Z",
+    "title": "Negative inventory",
+    "sha256": "f308d998341e687b9d90f03e4df6ad021c6df1515b3cd0c97d43010ffd552ea4"
+  },
+  {
+    "source_id": "BUG-10",
+    "category": "bugs",
+    "path": "memory_sources/bugs/bug-10.md",
+    "recorded_at": "2026-03-10T12:00:00Z",
+    "title": "Notification blocks order",
+    "sha256": "dd12dfc2d06d39dc714d961424311484921a65bdb310abba74a2458ba6f40f52"
+  },
+  {
+    "source_id": "UPD-01",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-01.md",
+    "recorded_at": "2026-04-01T12:00:00Z",
+    "title": "User Service: Authentication token lifetime change",
+    "sha256": "e1c4ec4bc6fe55ad0ac4e98676151fca4485d3e6b369980c4da38d1f9160201a"
+  },
+  {
+    "source_id": "UPD-02",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-02.md",
+    "recorded_at": "2026-04-02T12:00:00Z",
+    "title": "Inventory Service: Reservation expiry change",
+    "sha256": "f24b813e934c431192c1b5915a27409f5a3a5a22bf498201501059b57c878fac"
+  },
+  {
+    "source_id": "UPD-03",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-03.md",
+    "recorded_at": "2026-04-03T12:00:00Z",
+    "title": "Payment Service: Maximum transient payment retries change",
+    "sha256": "e242052e05fcdd51a57789dd35a657c861c8a18bf473c5c76ce7a80b4999d878"
+  },
+  {
+    "source_id": "UPD-04",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-04.md",
+    "recorded_at": "2026-04-04T12:00:00Z",
+    "title": "Notification Service: Maximum notification delivery retries change",
+    "sha256": "b1f369c1e27ff86b0061bc01e3d3fb6b63eaeecdb3b64cff28b4a349bb73d8c4"
+  },
+  {
+    "source_id": "UPD-05",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-05.md",
+    "recorded_at": "2026-04-05T12:00:00Z",
+    "title": "Shipping Service: Standard shipping fee for non-VIP customers change",
+    "sha256": "4ad21aaf4f776662240c0d25293cb4ddba67c5b4b3f14d5db5108d7b4c436a66"
+  },
+  {
+    "source_id": "UPD-06",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-06.md",
+    "recorded_at": "2026-04-06T12:00:00Z",
+    "title": "Shipping Service: Express shipping fee for all customers change",
+    "sha256": "f3e145f28bdea5fe7070382047dbca391e29d7745c59b32f3b16257f4bfca8cb"
+  },
+  {
+    "source_id": "UPD-07",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-07.md",
+    "recorded_at": "2026-04-07T12:00:00Z",
+    "title": "User Service: Authentication token lifetime change",
+    "sha256": "83d7fdd96a479730f346e1c39a9b9629fcba88282f580ca70a8404cd5184bd77"
+  },
+  {
+    "source_id": "UPD-08",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-08.md",
+    "recorded_at": "2026-04-08T12:00:00Z",
+    "title": "Inventory Service: Reservation expiry change",
+    "sha256": "41d7ea8bb6a584c98c9b1c6620aefe769ecde5e19d593be62486dd7a9b13912d"
+  },
+  {
+    "source_id": "UPD-09",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-09.md",
+    "recorded_at": "2026-04-09T12:00:00Z",
+    "title": "Shipping Service: Standard shipping fee for non-VIP customers change",
+    "sha256": "c3ad9319afe72cf996f94d7a5af14cb2f147e8ece948a955c26d8c190fe55e65"
+  },
+  {
+    "source_id": "UPD-10",
+    "category": "updates",
+    "path": "memory_sources/updates/upd-10.md",
+    "recorded_at": "2026-04-10T12:00:00Z",
+    "title": "Payment Service: Maximum transient payment retries change",
+    "sha256": "64f61738f04c7b8f88f27963d18aa54f8da7dc8ef5a443def9dcc0212bc6e498"
+  },
+  {
+    "source_id": "DIST-01",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-01.md",
+    "recorded_at": "2026-04-11T12:00:00Z",
+    "title": "NorthCart identity rehearsal",
+    "sha256": "c6bf8dec56ddbf887ca66b669b19fe91050cd3812a8f809cc232b016259f90ba"
+  },
+  {
+    "source_id": "DIST-02",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-02.md",
+    "recorded_at": "2026-04-12T12:00:00Z",
+    "title": "Order terminology glossary",
+    "sha256": "30d7261fdfa3a96cf4f3c81ad46079b41812a4865ab5a66d05ae93435b91c4cd"
+  },
+  {
+    "source_id": "DIST-03",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-03.md",
+    "recorded_at": "2026-04-13T12:00:00Z",
+    "title": "Gateway naming archive",
+    "sha256": "6835e9c4c7ff96472f0ae2e6cf639e3bd04db6663b825151d7171057740d3acd"
+  },
+  {
+    "source_id": "DIST-04",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-04.md",
+    "recorded_at": "2026-04-14T12:00:00Z",
+    "title": "Inventory office supplies",
+    "sha256": "ec7e541ba28ecbb45ef4c597055256f6cdd668091341aef4539e2edff4e7a1dc"
+  },
+  {
+    "source_id": "DIST-05",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-05.md",
+    "recorded_at": "2026-04-15T12:00:00Z",
+    "title": "Route planning exercise",
+    "sha256": "940c6a4acacd8007b6f64deee229a3d6e77e89944d8b53f547f743e09ba663d2"
+  },
+  {
+    "source_id": "DIST-06",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-06.md",
+    "recorded_at": "2026-04-16T12:00:00Z",
+    "title": "Notification mockup",
+    "sha256": "1dea3710222bc2a28ea88779faf0b4ce99356b3c0b53f83b8c35a37fe22e9ee6"
+  },
+  {
+    "source_id": "DIST-07",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-07.md",
+    "recorded_at": "2026-04-17T12:00:00Z",
+    "title": "Developer tools glossary",
+    "sha256": "3018ebc4bd1ddcd31f955ef939e096394956f8d7f8e51a7faa529f900b80e56c"
+  },
+  {
+    "source_id": "DIST-08",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-08.md",
+    "recorded_at": "2026-04-18T12:00:00Z",
+    "title": "Incident simulation archive",
+    "sha256": "2d3b4a171de3d6bb3813bff77632390b09bb1f46ec767196a7d642a81d4c8047"
+  },
+  {
+    "source_id": "DIST-09",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-09.md",
+    "recorded_at": "2026-04-19T12:00:00Z",
+    "title": "Release rehearsal glossary",
+    "sha256": "51e42f3b304d2adaecf2de37492263c5fa6e3aa056d22ee648bbbe1bfff05bc7"
+  },
+  {
+    "source_id": "DIST-10",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-10.md",
+    "recorded_at": "2026-04-20T12:00:00Z",
+    "title": "Tracing tutorial",
+    "sha256": "bfd5fa9a5a0219cb585dd637c745d3ab48d7d6b42c411f6f95e4b2d560d028ac"
+  },
+  {
+    "source_id": "DIST-11",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-11.md",
+    "recorded_at": "2026-04-21T12:00:00Z",
+    "title": "Unrelated service inventory",
+    "sha256": "99271ef63fce1a8cdd132beb7d95db19d7227d5deacd7dd9fd4b6e5cde5d322a"
+  },
+  {
+    "source_id": "DIST-12",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-12.md",
+    "recorded_at": "2026-04-22T12:00:00Z",
+    "title": "Payment glossary",
+    "sha256": "51cc107ade61c2d8284a515cb2f994483d664b42ae4765033f7a6f6a847e39d5"
+  },
+  {
+    "source_id": "DIST-13",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-13.md",
+    "recorded_at": "2026-04-23T12:00:00Z",
+    "title": "Shipping glossary",
+    "sha256": "0aecbc8d68740ad83baa66823b1b8e2fa3a26e802c56f0a0bd69ed18e2acf043"
+  },
+  {
+    "source_id": "DIST-14",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-14.md",
+    "recorded_at": "2026-04-24T12:00:00Z",
+    "title": "Messaging glossary",
+    "sha256": "9d5db8f70072d8fb3e5f055739f8e480ae4fed04b57093c368a2aa068152e0b1"
+  },
+  {
+    "source_id": "DIST-15",
+    "category": "distractors",
+    "path": "memory_sources/distractors/dist-15.md",
+    "recorded_at": "2026-04-25T12:00:00Z",
+    "title": "Membership glossary",
+    "sha256": "7d17978e4693cc073048c5b64ca7beeacc2f11d71ceb73abf51a804e25d0cbd9"
+  }
+]

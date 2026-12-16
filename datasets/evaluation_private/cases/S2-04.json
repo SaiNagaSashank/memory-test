@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-04",
+  "scenario": "S2",
+  "prompt": "Starting at Order Service, what does the carrier adapter invoked by Shipping Service publish?",
+  "expected_answer": "Tracking Update",
+  "relevant_source_ids": [
+    "ARCH-02",
+    "ADR-04",
+    "CONV-14"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Order Service",
+      "predicate": "invokes",
+      "object": "Shipping Service"
+    },
+    {
+      "subject": "Shipping Service",
+      "predicate": "invokes",
+      "object": "Carrier Adapter"
+    },
+    {
+      "subject": "Carrier Adapter",
+      "predicate": "publishes",
+      "object": "Tracking Update"
+    }
+  ]
+}

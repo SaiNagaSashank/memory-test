@@ -1,0 +1,30 @@
+{
+  "case_id": "S2-09",
+  "scenario": "S2",
+  "prompt": "For a paid unshipped cancellation, what transaction is created by the service invoked through the order refund workflow?",
+  "expected_answer": "Refund Transaction",
+  "relevant_source_ids": [
+    "ARCH-02",
+    "ARCH-03",
+    "ADR-09",
+    "CONV-19"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Order Service",
+      "predicate": "invokes",
+      "object": "Refund Workflow"
+    },
+    {
+      "subject": "Refund Workflow",
+      "predicate": "invokes",
+      "object": "Payment Service"
+    },
+    {
+      "subject": "Payment Service",
+      "predicate": "creates",
+      "object": "Refund Transaction"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-01",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated cedar-prod reference), retrieve the exact identity smoke-test tenant.",
+  "expected_answer": "cedar-lab",
+  "relevant_source_ids": [
+    "CONV-01"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-01"
+  ]
+}

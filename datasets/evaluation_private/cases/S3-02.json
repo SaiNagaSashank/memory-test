@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-02",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated order book reference), retrieve the exact order reconciliation report.",
+  "expected_answer": "amber-ledger",
+  "relevant_source_ids": [
+    "CONV-02"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-02"
+  ]
+}

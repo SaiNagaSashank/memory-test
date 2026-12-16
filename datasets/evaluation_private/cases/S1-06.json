@@ -1,0 +1,10 @@
+{
+  "case_id": "S1-06",
+  "scenario": "S1",
+  "prompt": "What is the exact NovaCart notification test mailbox alias agreed in our historical sessions?",
+  "expected_answer": "violet-inbox",
+  "relevant_source_ids": [
+    "CONV-06"
+  ],
+  "as_of": "2026-04-30T23:59:59Z"
+}

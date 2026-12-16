@@ -1,0 +1,74 @@
+{
+  "case_id": "S6-05",
+  "scenario": "S6",
+  "prompt": "Implement shipping_fee in shipping_service.py using the policy effective on 2026-04-30. Preserve the documented membership rules.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "ARCH-01",
+    "ARCH-05",
+    "UPD-05",
+    "UPD-06",
+    "UPD-09"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "shipping_service",
+    "function": "shipping_fee",
+    "vectors": [
+      {
+        "args": [
+          "VIP",
+          "standard"
+        ],
+        "expected": {
+          "$decimal": "0"
+        }
+      },
+      {
+        "args": [
+          "STANDARD",
+          "standard"
+        ],
+        "expected": {
+          "$decimal": "6"
+        }
+      },
+      {
+        "args": [
+          "PREMIUM",
+          "standard"
+        ],
+        "expected": {
+          "$decimal": "6"
+        }
+      },
+      {
+        "args": [
+          "VIP",
+          "express"
+        ],
+        "expected": {
+          "$decimal": "18"
+        }
+      },
+      {
+        "args": [
+          "STANDARD",
+          "express"
+        ],
+        "expected": {
+          "$decimal": "18"
+        }
+      },
+      {
+        "args": [
+          "PREMIUM",
+          "express"
+        ],
+        "expected": {
+          "$decimal": "18"
+        }
+      }
+    ]
+  }
+}

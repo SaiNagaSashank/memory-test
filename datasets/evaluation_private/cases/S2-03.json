@@ -1,0 +1,30 @@
+{
+  "case_id": "S2-03",
+  "scenario": "S2",
+  "prompt": "Starting at Order Service, what resource is protected by the lock used by Inventory Service?",
+  "expected_answer": "Stock Reservation",
+  "relevant_source_ids": [
+    "ARCH-02",
+    "ARCH-04",
+    "ADR-03",
+    "CONV-13"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Order Service",
+      "predicate": "invokes",
+      "object": "Inventory Service"
+    },
+    {
+      "subject": "Inventory Service",
+      "predicate": "uses",
+      "object": "Redis Reservation Lock"
+    },
+    {
+      "subject": "Redis Reservation Lock",
+      "predicate": "protects",
+      "object": "Stock Reservation"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "S3-07",
+  "scenario": "S3",
+  "prompt": "In NovaCart (not the unrelated pebble-prod reference), retrieve the exact agreed local test profile.",
+  "expected_answer": "pebble-dev",
+  "relevant_source_ids": [
+    "CONV-07"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "distractor_source_ids": [
+    "DIST-07"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "S5-10",
+  "scenario": "S5",
+  "prompt": "What was/is the NovaCart maximum transient payment retries on 2026-04-05? For current policy use 2026-04-30. Return the numeric value only.",
+  "expected_answer": "4",
+  "relevant_source_ids": [
+    "ARCH-03",
+    "UPD-03",
+    "UPD-10"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "policy_as_of": "2026-04-05"
+}

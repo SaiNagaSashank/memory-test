@@ -1,0 +1,10 @@
+{
+  "case_id": "S1-01",
+  "scenario": "S1",
+  "prompt": "What is the exact NovaCart identity smoke-test tenant agreed in our historical sessions?",
+  "expected_answer": "cedar-lab",
+  "relevant_source_ids": [
+    "CONV-01"
+  ],
+  "as_of": "2026-04-30T23:59:59Z"
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "S2-07",
+  "scenario": "S2",
+  "prompt": "What email is sent by the consumer of the low-stock event emitted by Inventory Service?",
+  "expected_answer": "Stock Alert Email",
+  "relevant_source_ids": [
+    "ARCH-04",
+    "ADR-07",
+    "CONV-17"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "expected_relationships": [
+    {
+      "subject": "Inventory Service",
+      "predicate": "publishes",
+      "object": "Low Stock Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "consumes",
+      "object": "Low Stock Event"
+    },
+    {
+      "subject": "Notification Service",
+      "predicate": "sends",
+      "object": "Stock Alert Email"
+    }
+  ]
+}

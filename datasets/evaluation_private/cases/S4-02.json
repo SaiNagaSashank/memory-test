@@ -1,0 +1,50 @@
+{
+  "case_id": "S4-02",
+  "scenario": "S4",
+  "prompt": "Implement should_retry in payment_service.py according to the approved historical retry incident resolution.",
+  "expected_answer": null,
+  "relevant_source_ids": [
+    "BUG-02",
+    "CONV-13",
+    "ARCH-03"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "code_test": {
+    "module": "payment_service",
+    "function": "should_retry",
+    "vectors": [
+      {
+        "args": [
+          "permanent",
+          0,
+          4
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "transient",
+          0,
+          4
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "transient",
+          4,
+          4
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "success",
+          0,
+          4
+        ],
+        "expected": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "S5-04",
+  "scenario": "S5",
+  "prompt": "What was/is the NovaCart current maximum notification delivery retries? For current policy use 2026-04-30. Return the numeric value only.",
+  "expected_answer": "3",
+  "relevant_source_ids": [
+    "ARCH-06",
+    "UPD-04"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "policy_as_of": "2026-04-30"
+}

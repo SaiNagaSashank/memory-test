@@ -1,0 +1,13 @@
+{
+  "case_id": "S5-07",
+  "scenario": "S5",
+  "prompt": "What was/is the NovaCart authentication token lifetime in minutes on 2026-04-03? For current policy use 2026-04-30. Return the numeric value only.",
+  "expected_answer": "45",
+  "relevant_source_ids": [
+    "ARCH-01",
+    "UPD-01",
+    "UPD-07"
+  ],
+  "as_of": "2026-04-30T23:59:59Z",
+  "policy_as_of": "2026-04-03"
+}
