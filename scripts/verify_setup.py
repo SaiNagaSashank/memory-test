@@ -1,5 +1,6 @@
 """Initial setup checks only. Exit nonzero if any check is blocked or fails."""
 import importlib.metadata
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -56,6 +57,13 @@ def main():
         return sys.version.split()[0]
 
     check('project virtual environment', venv)
+
+    def load_environment():
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / '.env', override=False)
+        load_dotenv(ROOT / '.env.setup', override=False)
+    check('environment loading', load_environment)
+
     # Imports run outside the project so Cognee cannot automatically discover project .env.
     with tempfile.TemporaryDirectory() as directory:
         empty_env = Path(directory) / '.env'
@@ -75,12 +83,6 @@ def main():
     def consistency():
         require(command([sys.executable, '-m', 'pip', 'check']).returncode == 0, 'pip check failed')
     check('dependency consistency', consistency)
-
-    def load_environment():
-        from dotenv import load_dotenv
-        load_dotenv(ROOT / '.env', override=False)
-        load_dotenv(ROOT / '.env.setup', override=False)
-    check('environment loading', load_environment)
 
     def docker():
         require(command(['docker', 'info']).returncode == 0, 'Docker engine unavailable')
@@ -169,29 +171,41 @@ def main():
                                 region_name=os.getenv('AWS_REGION') or os.getenv('AWS_DEFAULT_REGION'))
         config = Config(connect_timeout=5, read_timeout=60,
                         retries={'total_max_attempts': 2, 'mode': 'adaptive'})
-        require(session.get_credentials() is not None, 'AWS credentials unavailable')
+        # Botocore natively reads AWS_BEARER_TOKEN_BEDROCK for Bedrock Runtime.
+        # API keys do not supply IAM credentials and cannot authenticate to STS.
+        if not os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip():
+            require(session.get_credentials() is not None, 'AWS credentials unavailable')
         return session, config
 
+    llm_verified = False
+
     def authentication():
+        if os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip():
+            llm()
+            return 'Bedrock bearer token authenticated by LLM invocation; STS bypassed'
         session, config = aws_client()
-        with session.client('sts', config=config) as client:
+        with closing(session.client('sts', config=config)) as client:
             client.get_caller_identity()
-    check('AWS authentication', authentication)
 
     def llm():
+        nonlocal llm_verified
+        if llm_verified:
+            return 'verified by authentication invocation'
         session, config = aws_client()
-        with session.client('bedrock-runtime', config=config) as client:
+        with closing(session.client('bedrock-runtime', config=config)) as client:
             response = client.converse(
                 modelId=os.getenv('BEDROCK_LLM_MODEL_ID', 'nvidia.nemotron-super-3-120b'),
                 messages=[{'role': 'user', 'content': [{'text': 'Reply OK.'}]}],
                 inferenceConfig={'maxTokens': 32})
             require(bool(response['output']['message']['content']), 'Empty model response')
+        llm_verified = True
+    check('AWS authentication', authentication)
     check('Bedrock LLM invocation', llm)
 
     def embedding():
         session, config = aws_client()
         require(int(os.getenv('EMBEDDING_DIMENSIONS', '1024')) == 1024, 'Expected 1024 dimensions')
-        with session.client('bedrock-runtime', config=config) as client:
+        with closing(session.client('bedrock-runtime', config=config)) as client:
             response = client.invoke_model(
                 modelId=os.getenv('BEDROCK_EMBEDDING_MODEL_ID', 'amazon.titan-embed-text-v2:0'),
                 contentType='application/json', accept='application/json',
