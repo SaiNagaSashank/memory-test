@@ -44,10 +44,10 @@ generated local service credentials are excluded from Git and have not been logg
 ## Compatibility decisions
 
 Python 3.11 satisfies the published Python requirements of the selected framework
-releases. Cognee 1.6.14 has a `neo4j` extra, but no `qdrant` extra; requirements use
-`cognee[neo4j]`. Investigate the community Qdrant backend during the next approved
-phase. Graphiti uses Neo4j vector indexes rather than an assumed Qdrant backend.
-Two Community instances provide graph isolation. No finalized technology was replaced.
+releases. Cognee 1.6.14 uses its native LanceDB vector adapter, pinned here at
+LanceDB 0.39.0. Qdrant remains installed and configured for Mem0. Graphiti uses
+Neo4j graph and vector storage. Two Neo4j Community instances provide graph
+isolation between Cognee and Graphiti.
 
 `requirements.txt` records 204 installed distribution versions for Windows/Python 3.11,
 including packaging tools. All required imports passed individually. Cognee's first
@@ -100,9 +100,10 @@ using IPv4 endpoints. `localhost` timed out on this host, so configuration uses
 `127.0.0.1`. The original Qdrant probe incorrectly assumed context-manager support;
 it now closes the client explicitly.
 
-The standard AWS CLI credential chain returned `NoCredentials`. No credentials
-were created and no AWS permissions were changed. Bedrock LLM access, embedding
-access and 1024-dimensional output remain unverified until authenticated checks run.
+The initial setup's standard AWS CLI credential-chain check returned `NoCredentials`.
+No credentials were created and no AWS permissions were changed. That setup check
+preceded bearer-token verification; Bedrock model access and dimensions are verified
+in the Step 4.3.1 run below.
 
 Final execution of `.venv/Scripts/python.exe -u scripts/verify_setup.py` completed
 with exit code 1, correctly reflecting three blocked AWS checks. The JSON evidence
@@ -131,8 +132,9 @@ credential session with model access in the configured region. After that is ava
 rerun the verifier to test both model IDs and the embedding length. Do not infer model
 access from the installed SDK or the official model documentation alone.
 
-No adapters, ingestion pipelines, memory plugins, metrics, benchmarks, dashboard
-functionality or dataset generation were implemented. Work stops at the initial setup.
+At the end of initial setup, no adapters, ingestion pipelines, memory plugins,
+metrics, benchmarks, dashboard functionality or dataset generation had been
+implemented. The later Step 4.3.1 compatibility work is recorded below.
 
 ## Reproduction
 
@@ -140,3 +142,49 @@ Follow README commands to create `.venv`, install `requirements.txt`, configure
 `.env.setup`, write the ignored S3 credentials, start Compose and run
 `scripts/verify_setup.py`. All Compose commands need `--env-file .env.setup` on this
 machine. Shutdown with `docker compose --env-file .env.setup down`, preserving volumes.
+
+## Step 4.3.1 LanceDB compatibility run
+
+The Cognee compatibility probe uses LanceDB instead of the incompatible
+community Qdrant adapter. Cognee remains pinned at 1.6.14 and LiteLLM was not
+changed. LanceDB 0.39.0 was already installed and was confirmed compatible with
+Cognee's bundled `LanceDBAdapter`; its exact version is pinned in
+`requirements.in` and `requirements.txt`.
+
+The live run used a unique temporary `.cache/cognee-vectors` directory, isolated
+SQLite and local files, and one unique dataset on the dedicated Cognee Neo4j
+instance. It verified the resolved `LanceDBAdapter`, 1024-dimensional rows in
+five LanceDB collections, eight vector results, source metadata, three expected
+entities and ten dataset-scoped relationships in Neo4j, and one relevant result
+from Cognee `CHUNKS` search. Cognee deleted the dataset. Follow-up checks found
+no remaining probe vector rows or dataset-scoped graph records, and the temporary
+local state was removed. No dataset corpus was ingested.
+
+Neo4j Community does not support Cognee's per-dataset database creation, so the
+single-user smoke test disables Cognee backend access control. Isolation is
+provided by its unique dataset and dedicated temporary LanceDB path; cleanup
+uses the dataset source references. No additional Docker container was started.
+
+| Verification | Result |
+|---|---|
+| Required live checks | 18 PASS, 0 FAIL, 0 BLOCKED, 0 SKIPPED |
+| Bedrock bearer authentication and Nemotron call | PASS |
+| Titan embedding model and dimensions | PASS: 1024 |
+| Native Cognee structured extraction | PASS |
+| Cognee pipeline | PASS: synthetic document added and cognified |
+| Actual vector engine and persistent store | PASS: LanceDB 0.39.0, isolated filesystem path |
+| LanceDB vector insertion and retrieval | PASS: five collections, eight direct vector hits |
+| Neo4j graph construction | PASS: three expected entities, ten source-scoped relationships |
+| Cognee retrieval | PASS: `CHUNKS` search returned relevant evidence |
+| Scoped cleanup | PASS: Neo4j, LanceDB, SQLite and temporary files |
+| Requested unit tests | PASS: 56 tests |
+| Dependency consistency | PASS: `pip check` |
+
+Reproduce from PowerShell with AWS bearer access and the dedicated Neo4j service:
+
+```powershell
+docker compose --env-file .env.setup up -d --no-deps --wait --wait-timeout 600 neo4j-cognee
+.\.venv\Scripts\python.exe scripts/verify_cognee.py
+$testTmp = Join-Path '.cache' ('pytest-cognee-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe -m pytest -q --basetemp $testTmp tests/test_bedrock_client.py tests/test_cognee_config.py tests/test_cognee_compatibility.py tests/test_provider_interface.py tests/test_seaweedfs_storage.py
+```

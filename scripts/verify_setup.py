@@ -1,6 +1,5 @@
 """Initial setup checks only. Exit nonzero if any check is blocked or fails."""
 import importlib.metadata
-from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -62,6 +61,7 @@ def main():
         from dotenv import load_dotenv
         load_dotenv(ROOT / '.env', override=False)
         load_dotenv(ROOT / '.env.setup', override=False)
+        os.environ.setdefault('LITELLM_LOCAL_MODEL_COST_MAP', 'True')
     check('environment loading', load_environment)
 
     # Imports run outside the project so Cognee cannot automatically discover project .env.
@@ -164,56 +164,46 @@ def main():
         return proc.stdout.strip()
     check('OpenCode CLI', opencode)
 
-    def aws_client():
-        import boto3
-        from botocore.config import Config
-        session = boto3.Session(profile_name=os.getenv('AWS_PROFILE') or None,
-                                region_name=os.getenv('AWS_REGION') or os.getenv('AWS_DEFAULT_REGION'))
-        config = Config(connect_timeout=5, read_timeout=60,
-                        retries={'total_max_attempts': 2, 'mode': 'adaptive'})
-        # Botocore natively reads AWS_BEARER_TOKEN_BEDROCK for Bedrock Runtime.
-        # API keys do not supply IAM credentials and cannot authenticate to STS.
-        if not os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip():
-            require(session.get_credentials() is not None, 'AWS credentials unavailable')
-        return session, config
-
     llm_verified = False
 
     def authentication():
-        if os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip():
-            llm()
-            return 'Bedrock bearer token authenticated by LLM invocation; STS bypassed'
-        session, config = aws_client()
-        with closing(session.client('sts', config=config)) as client:
-            client.get_caller_identity()
+        llm_key = os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip()
+        embedding_key = os.getenv('BEDROCK_EMBEDDING_API_KEY', '').strip()
+        require(llm_key and embedding_key, 'Separate Bedrock model credentials unavailable')
+        llm()
+        return 'LLM bearer invocation succeeded; STS validation bypassed; distinct embedding key configured'
 
     def llm():
         nonlocal llm_verified
         if llm_verified:
             return 'verified by authentication invocation'
-        session, config = aws_client()
-        with closing(session.client('bedrock-runtime', config=config)) as client:
-            response = client.converse(
-                modelId=os.getenv('BEDROCK_LLM_MODEL_ID', 'nvidia.nemotron-super-3-120b'),
-                messages=[{'role': 'user', 'content': [{'text': 'Reply OK.'}]}],
-                inferenceConfig={'maxTokens': 32})
-            require(bool(response['output']['message']['content']), 'Empty model response')
+        import litellm
+        region = os.getenv('AWS_REGION') or os.getenv('AWS_DEFAULT_REGION') or ''
+        key = os.getenv('AWS_BEARER_TOKEN_BEDROCK', '').strip()
+        require(region == 'us-east-1' and key, 'Nemotron endpoint configuration unavailable')
+        response = litellm.completion(
+            model='bedrock/' + os.getenv('BEDROCK_LLM_MODEL_ID', 'nvidia.nemotron-super-3-120b'),
+            api_key=key, aws_region_name=region, num_retries=0,
+            messages=[{'role': 'user', 'content': 'Reply OK.'}], max_tokens=32, timeout=60)
+        require(bool(response.choices and response.choices[0].message.content), 'Empty model response')
         llm_verified = True
+        return f'{region} inference verified'
     check('AWS authentication', authentication)
     check('Bedrock LLM invocation', llm)
 
     def embedding():
-        session, config = aws_client()
+        import litellm
+        region = os.getenv('BEDROCK_EMBEDDING_REGION', '')
+        key = os.getenv('BEDROCK_EMBEDDING_API_KEY', '').strip()
+        require(region == 'ap-south-1' and key, 'Titan endpoint configuration unavailable')
         require(int(os.getenv('EMBEDDING_DIMENSIONS', '1024')) == 1024, 'Expected 1024 dimensions')
-        with closing(session.client('bedrock-runtime', config=config)) as client:
-            response = client.invoke_model(
-                modelId=os.getenv('BEDROCK_EMBEDDING_MODEL_ID', 'amazon.titan-embed-text-v2:0'),
-                contentType='application/json', accept='application/json',
-                body=json.dumps({'inputText': 'Setup check.', 'dimensions': 1024, 'normalize': True}))
-            with response['body'] as body:
-                vector = json.load(body)['embedding']
-            require(len(vector) == 1024, 'Embedding length mismatch')
-        return '1024 dimensions verified'
+        response = litellm.embedding(
+            model='bedrock/' + os.getenv('BEDROCK_EMBEDDING_MODEL_ID', 'amazon.titan-embed-text-v2:0'),
+            api_key=key, aws_region_name=region, num_retries=0,
+            input=['Setup check.'], dimensions=1024, timeout=60)
+        require(len(response.data) == 1 and len(response.data[0].embedding) == 1024,
+                'Embedding length mismatch')
+        return f'{region}; 1024 dimensions verified'
     check('Bedrock embedding invocation', embedding)
     target = ROOT / 'results/setup-verification.json'
     target.write_text(json.dumps(results, indent=2), encoding='utf-8')

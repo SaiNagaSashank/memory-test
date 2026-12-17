@@ -1,278 +1,384 @@
-# Task: Initialize the Agent Memory Evaluation POC
+# Task: Implement and Verify Graphiti Ingestion from SeaweedFS
 
-## Objective
+## 1. Project context
 
-Set up the initial development environment and infrastructure for a comparative evaluation of three open-source agent memory frameworks: Cognee, Mem0 and Graphiti.
+We are building a comparative agent-memory evaluation POC using Cognee, Mem0 and Graphiti with OpenCode as the common harness.
 
-We will implement this project incrementally. Complete only the initial setup described below. Do not proceed to subsequent implementation phases without explicit approval.
+Completed phases:
 
-## 1. Finalized technology stack
+- NovaCart dataset: 71 source documents and 50 evaluation cases.
+- Infrastructure setup.
+- Common memory provider interface.
+- SeaweedFS integration.
+- Complete Cognee integration.
+- Complete Mem0 integration.
+- Step 4.5.1: Graphiti configuration and compatibility.
 
-| Component | Technology |
+Graphiti compatibility has been verified through native episode ingestion, entity and relationship extraction, temporal fact invalidation, vector persistence, native RRF search and cross-process retrieval.
+
+Complete only Step 4.5.2.
+
+## 2. Approved configuration
+
+| Component | Configuration |
 |---|---|
-| Memory framework 1 | Cognee OSS |
-| Memory framework 2 | Mem0 OSS |
-| Memory framework 3 | Graphiti OSS |
-| Agent harness | OpenCode |
-| LLM provider | AWS Bedrock |
-| LLM model ID | `nvidia.nemotron-super-3-120b` |
-| Embedding model | `amazon.titan-embed-text-v2:0` |
+| Graphiti | graphiti-core 0.32.1 |
+| LLM | nvidia.nemotron-super-3-120b |
+| LLM region | us-east-1 |
+| Embedding | amazon.titan-embed-text-v2:0 |
+| Embedding region | ap-south-1 |
 | Embedding dimensions | 1024 |
-| Vector database | Qdrant |
-| Graph database | Neo4j Community Edition |
-| Object store | SeaweedFS with S3-compatible API |
-| Evaluation database | SQLite |
-| Dashboard | Streamlit |
-| Charts | Plotly |
-| Graph visualization | PyVis |
-| Programming language | Python |
-| Container management | Docker Compose |
+| Authentication | Existing separate Bedrock bearer tokens |
+| Graph database | Dedicated Graphiti Neo4j instance |
+| Vector storage | Neo4j |
+| Retrieval | Native RRF |
+| Object store | SeaweedFS |
+| Python | Existing 3.11.9 virtual environment |
 
-Use only open-source editions of the memory frameworks.
+Reuse the existing verified Bedrock adapters, request pacing, retry handling and instrumentation.
 
-## 2. Inspect the existing environment
+Do not introduce another LLM, embedding model or reranking model.
 
-Before making changes:
+## 3. Mandatory execution instructions
 
-- Inspect the current project directory and existing files.
-- Detect the operating system and CPU architecture.
-- Check installed Python, pip, Docker, Docker Compose, Node.js, AWS CLI, Git and OpenCode versions.
-- Identify missing dependencies.
-- Verify current official installation documentation and package compatibility.
-- Do not reinstall compatible tools unnecessarily.
-- Preserve all existing project files.
-- Do not request administrator privileges or make destructive changes without approval.
+This is an implementation task, not a planning task.
 
-## 3. Create a Python virtual environment
+You have explicit approval to modify relevant project files, execute commands, run tests and invoke the configured Bedrock models.
 
-Create a virtual environment named `.venv` inside the current project directory.
+Briefly inspect existing implementations and execute the required work.
 
-- Prefer Python 3.11 if compatible with all three memory frameworks.
-- Verify the supported Python versions before selecting one.
-- Install dependencies only inside the virtual environment.
-- Upgrade pip, setuptools and wheel where appropriate.
-- Verify that the correct Python interpreter is being used.
-- Do not install Python packages globally.
+Reuse completed functionality rather than duplicating it.
 
-If the memory frameworks have incompatible dependencies, document the conflict and propose isolated environments rather than forcing incompatible versions.
+Do not return only an inspection summary.
 
-## 4. Install Python dependencies
+## 4. Files to create or modify
 
-Install and validate the required packages for:
+```text
+src/
+└── providers/
+    ├── graphiti_provider.py
+    └── registry.py
 
-- `cognee`
-- `mem0ai`
-- `graphiti-core`
-- `boto3`
-- `qdrant-client`
-- `neo4j`
-- `streamlit`
-- `plotly`
-- `pyvis`
-- `pandas`
-- `numpy`
-- `python-dotenv`
-- `pydantic`
-- `pytest`
-- `httpx`
-- `tenacity`
-- `rich`
+scripts/
+└── ingest_graphiti.py
 
-Verify package names and supported versions using official documentation.
+tests/
+├── test_graphiti_provider.py
+└── test_graphiti_ingestion.py
 
-Generate a reproducible `requirements.txt` with compatible versions.
-
-Run dependency consistency checks and verify package imports. Do not ignore dependency conflicts.
-
-Use Python's built-in SQLite support.
-
-## 5. Install OpenCode
-
-- Check whether OpenCode is already installed.
-- If missing, follow its official installation instructions for the detected operating system.
-- Verify the installed version and CLI availability.
-- Check whether the installed version supports AWS Bedrock.
-- Do not install memory plugins or implement memory integration yet.
-
-## 6. Configure Docker infrastructure
-
-Create a `docker-compose.yml` containing the following services:
-
-### Qdrant
-
-- Use a verified, compatible Docker image.
-- Expose REST and gRPC endpoints.
-- Configure persistent storage.
-- Configure health checks.
-- Support separate collections for different memory frameworks where applicable.
-
-### Neo4j
-
-- Use Neo4j Community Edition.
-- Expose the browser and Bolt endpoints.
-- Configure authentication securely.
-- Configure persistent storage.
-- Configure health checks.
-- Plan for isolation between Cognee and Graphiti. Do not assume Community Edition supports multiple independent databases.
-
-### SeaweedFS
-
-- Configure the required master, volume, filer and S3 gateway components.
-- Enable the S3-compatible API.
-- Configure persistent storage.
-- Configure S3 authentication.
-- Configure health checks.
-- Verify connectivity through boto3.
-
-### General Docker requirements
-
-- Use a dedicated Docker network.
-- Pin compatible image versions instead of relying on `latest`.
-- Use persistent volumes.
-- Bind exposed ports to localhost where possible.
-- Check for existing port conflicts.
-- Configure appropriate restart policies.
-- Do not delete existing containers or volumes.
-- Avoid unnecessary infrastructure components.
-
-Do not assume every framework supports Qdrant or Neo4j natively. Document any compatibility limitations for the next phase.
-
-## 7. Environment configuration
-
-Create a `.env.example` containing placeholders for:
-
-- AWS region and optional AWS profile.
-- Bedrock LLM model ID.
-- Bedrock embedding model ID.
-- Embedding dimensions.
-- Qdrant connection settings.
-- Neo4j connection and authentication settings.
-- SeaweedFS S3 endpoint and credentials.
-- SQLite database path.
-- Application logging settings.
-
-Use the standard AWS credential provider chain.
-
-Never hardcode actual credentials, print secrets in logs or commit credentials to Git.
-
-Do not overwrite an existing `.env` file.
-
-Create or update `.gitignore` to exclude secrets, virtual environments, runtime data, database files, logs and generated caches.
-
-## 8. Initial directory structure
-
-Create the following structure while preserving any existing files:
-
-```
-project-root/
-├── .venv/
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── requirements.txt
-├── README.md
-├── configs/
-├── datasets/
-├── infrastructure/
-├── scripts/
-├── src/
-│   ├── providers/
-│   ├── harness/
-│   ├── storage/
-│   └── evaluation/
-├── dashboard/
-├── tests/
-├── results/
-└── logs/
+configs/
+└── graphiti.yaml
 ```
 
-Create empty directories or placeholders only for future implementation components.
+Update README where necessary.
 
-The NovaCart synthetic evaluation dataset has already been generated. If it exists in the project, preserve it without modification.
+Reuse:
 
-Never ingest private evaluation ground truth into any memory framework.
+- `src/providers/graphiti_config.py`
+- `src/providers/graphiti_bedrock.py`
+- `src/providers/base.py`
+- `src/providers/models.py`
+- `src/models/bedrock_client.py`
+- `src/storage/artifact_manager.py`
+- `scripts/verify_graphiti.py`
 
-## 9. Infrastructure verification
+Review Cognee and Mem0 ingestion implementations to maintain comparable measurement boundaries.
 
-Create a reusable `scripts/verify_setup.py` script.
+## 5. Implement GraphitiProvider
 
-The script should validate:
+Implement the existing asynchronous common memory provider interface.
 
-- Python virtual environment.
-- Required Python package imports.
-- Dependency consistency.
-- Docker container availability.
-- Qdrant connectivity.
-- Neo4j connectivity using a simple read query.
-- SeaweedFS S3 connectivity using temporary bucket/object operations and cleanup.
-- SQLite connectivity.
-- OpenCode CLI availability.
-- AWS Bedrock authentication and model connectivity.
+Focus on:
 
-If valid AWS credentials are already available, perform one minimal LLM invocation and one embedding invocation.
+- `initialize()` — Initialize Graphiti and required connections.
+- `ingest()` — Process documents through Graphiti's native episode-ingestion pipeline.
+- `health_check()` — Verify required components.
+- `close()` — Release resources.
 
-Verify that the embedding response contains exactly 1024 dimensions.
+Explicitly report unimplemented capabilities for operations outside this phase.
 
-If credentials or model access are unavailable, report the blocker without attempting to create credentials or change AWS permissions.
+Do not implement advanced retrieval or complete graph inspection yet.
 
-Do not mark skipped or unexecuted checks as successful.
+## 6. Native episode ingestion
 
-## 10. Documentation
+Use the installed Graphiti version's supported episode-ingestion APIs.
 
-Create a README containing:
+Represent each source document as an episode with:
 
-- Prerequisites.
-- Virtual environment activation instructions.
-- Dependency installation instructions.
-- Environment variable configuration.
-- Docker startup and shutdown commands.
-- Infrastructure endpoints.
-- Setup verification commands.
-- Known compatibility issues.
-- Troubleshooting instructions.
+- Stable source document ID.
+- Original document content.
+- Original source timestamp.
+- Source category.
+- Source description.
+- SeaweedFS object reference.
+- Evaluation group or namespace.
 
-## 11. Acceptance criteria
+Requirements:
 
-The initial setup is complete only when the following have been verified or explicitly reported as blocked:
+- Preserve the original content.
+- Use native entity and relationship extraction.
+- Use native relationship resolution and temporal invalidation.
+- Retain native Graphiti processing behaviour.
+- Do not manually generate entities or relationships.
+- Do not manually resolve conflicting facts.
+- Do not manually invalidate historical relationships.
 
-- Virtual environment created.
-- Python dependencies installed and validated.
-- OpenCode available.
-- Docker infrastructure running.
-- Qdrant reachable.
-- Neo4j reachable.
-- SeaweedFS reachable through its S3 API.
-- SQLite operational.
-- Bedrock LLM accessible.
-- Bedrock embedding model accessible.
-- Embedding dimensions verified.
-- Setup documented and reproducible.
+Inspect the installed SDK before selecting API parameters.
 
-## 12. Strict scope restrictions
+## 7. SeaweedFS source handling
 
-Do not implement:
+Retrieve the approved NovaCart source documents through the existing artifact manager.
 
-- Cognee, Mem0 or Graphiti provider adapters.
-- Memory ingestion pipelines.
-- OpenCode memory integration.
-- Evaluation metrics.
-- Benchmark execution.
-- Streamlit dashboard functionality.
-- Synthetic dataset generation.
+Preserve:
 
-Do not replace any finalized technology without explaining the compatibility issue and obtaining approval.
+- Document IDs.
+- Original content.
+- Original timestamps.
+- Categories.
+- SHA-256 checksums.
+- Source object URIs.
 
-## 13. Final report
+Use exactly the same source content and deterministic chronological order as the completed Cognee and Mem0 runs.
 
-After execution, provide:
+Record actual ingestion order and batching strategy.
 
-1. Files and directories created or modified.
-2. Installed dependency versions.
-3. Docker container status.
-4. Connectivity verification results.
-5. Compatibility issues and unresolved blockers.
-6. Commands required to reproduce the setup.
+Never ingest private evaluation cases, expected answers, reference implementations or hidden tests.
 
-Report actual execution results. Do not fabricate successful installations or connectivity checks.
+## 8. Temporal correctness
 
-Stop after completing the initial setup and wait for further instructions.
+This is particularly important for Graphiti.
+
+- Use the original source timestamp as the episode reference time.
+- Do not use the current ingestion time as the historical event time.
+- Distinguish event validity timestamps from database creation timestamps.
+- Preserve original facts and subsequent requirement changes.
+- Capture actual validity and invalidation properties.
+- Record native treatment of conflicting facts.
+
+Native RRF search returned invalidated facts during the compatibility probe. Preserve this observation for later evaluation rather than correcting it manually.
+
+## 9. Evaluation isolation
+
+Create distinct pilot and full evaluation scopes.
+
+Verify actual isolation of:
+
+- Episodes.
+- Entity nodes.
+- Relationships.
+- Communities or other native graph structures, where applicable.
+- Search results.
+
+Never connect to Cognee's Neo4j instances or modify Mem0's Qdrant collections.
+
+If shared entities or relationships can influence later runs, use a clean dedicated Graphiti graph instance after verifying the need.
+
+Preserve previous pilot and compatibility evidence.
+
+Do not globally reset Neo4j.
+
+## 10. Ingestion instrumentation
+
+Capture actual:
+
+- Source retrieval duration.
+- Provider initialization duration.
+- Episode processing duration.
+- Time until memory becomes searchable.
+- End-to-end ingestion duration.
+- Documents submitted, processed and failed.
+- LLM request counts.
+- LLM input and output tokens.
+- Embedding request counts.
+- Embedding input tokens.
+- Throttles and retries.
+- Structured response validation failures.
+- Request pacing wait.
+- Retry wait.
+- Episode counts.
+- Semantic entity counts.
+- Semantic relationship counts.
+- Structural relationship counts.
+- Stored vector counts and dimensions.
+- Temporal relationship counts.
+- Invalidated relationship counts.
+- Source provenance coverage.
+
+Use monotonic timers and comparable measurement boundaries.
+
+Distinguish unknown measurements from zero values.
+
+Do not include verification-query model usage in ingestion-only metrics.
+
+## 11. Ingestion CLI
+
+Create `scripts/ingest_graphiti.py` supporting:
+
+- `--pilot`: Six architecture documents.
+- `--full`: All 71 source documents.
+- `--run-id`: Explicit run identifier.
+- `--verify-only`: Verify existing ingestion without rebuilding memory.
+
+Implement guarded resume only if safe checkpoint recovery can be established.
+
+Display ingestion progress including:
+
+- Documents completed.
+- Current source ID.
+- Elapsed time.
+- Model requests.
+- Errors and retries.
+
+Prevent accidental duplicate episode ingestion.
+
+Save structured reports locally under `results/` and through the existing SeaweedFS artifact manager.
+
+## 12. Pilot ingestion
+
+Execute a fresh isolated six-document pilot.
+
+Verify:
+
+- Six documents successfully processed.
+- Six source episodes traceable to their original documents.
+- Actual semantic entities and relationships persisted.
+- Actual 1024-dimensional vectors persisted.
+- Native basic retrieval works.
+- Source references are preserved.
+- Ingestion metrics are captured.
+- Memory persists across Python process restarts.
+- Dataset isolation is verified.
+
+If the pilot fails, investigate the exact error and attempt a reasonable fix.
+
+Do not start full ingestion until the pilot passes.
+
+## 13. Full dataset ingestion
+
+After the pilot succeeds, create a fresh isolated full evaluation run.
+
+| Category | Documents |
+|---|---:|
+| Architecture | 6 |
+| Conversations | 20 |
+| Decisions | 10 |
+| Bugs | 10 |
+| Updates | 10 |
+| Distractors | 15 |
+| Total | 71 |
+
+Process all documents in chronological order.
+
+Verify:
+
+- All 71 source documents processed successfully.
+- All expected source episodes are traceable.
+- Persisted graph entities and relationships.
+- Correct embedding dimensions.
+- Available native temporal annotations and invalidations.
+- Basic retrieval across source categories.
+- Cross-process persistence.
+- Isolation from pilot and compatibility data.
+
+Preserve the completed graph for Step 4.5.3.
+
+Do not include pilot measurements in full-run metrics.
+
+## 14. Failure handling
+
+- Validate both Bedrock credentials before starting.
+- Preserve existing request pacing and bounded retries.
+- Handle malformed structured responses through the verified adapter.
+- Record recovered validation failures.
+- Preserve failed and partial runs.
+- Resume only after confirming checkpoint and graph state consistency.
+- Never duplicate partially committed episodes.
+- Do not automatically restart the full corpus after a failure.
+- Stop safely if credentials expire or repeated errors exceed the configured retry budget.
+
+## 15. Testing
+
+Implement unit tests for:
+
+- Provider initialization.
+- Document validation.
+- Episode configuration.
+- Chronological ordering.
+- Original timestamp preservation.
+- Source provenance.
+- Native ingestion completion.
+- Timing and token reporting.
+- Error handling.
+- Graph scope isolation.
+- Duplicate episode prevention.
+- Partial-run recovery.
+
+Use `RUN_GRAPHITI_INTEGRATION=1` for live verification.
+
+Run relevant existing regression tests and pip check.
+
+Avoid unnecessary repeated ingestion or model requests.
+
+## 16. Fair benchmarking requirements
+
+- Use the same source content, models, regional endpoints and comparable request pacing as Cognee and Mem0.
+- Preserve Graphiti's native temporal and graph-processing behaviour.
+- Do not introduce artificial relationships or manually resolve conflicts.
+- Distinguish semantic graph relationships from internal bookkeeping relationships.
+- Do not equate graph size or vector counts with memory quality.
+- Document whether vector retrieval uses stored-vector cosine similarity or a native vector index.
+- Do not tune against private evaluation questions or answers.
+
+## 17. Restrictions
+
+Do not:
+
+- Modify completed Cognee or Mem0 runs.
+- Change approved models or database backends.
+- Modify the NovaCart dataset.
+- Implement advanced Graphiti retrieval or complete graph inspection.
+- Implement OpenCode integration.
+- Calculate formal evaluation scores.
+- Implement Streamlit.
+- Expose credentials.
+- Perform destructive global database operations.
+
+## 18. Acceptance criteria
+
+- GraphitiProvider ingestion implemented.
+- Six-document pilot passes.
+- All 71 source documents processed in a separate full run.
+- Episodes, entities, relationships and vectors persist.
+- Original episode timestamps are preserved.
+- Native temporal invalidation behaviour is recorded.
+- Source provenance is verified.
+- Searchable memory is verified.
+- Ingestion measurements are captured.
+- Dataset isolation is verified.
+- Unit and live integration tests pass.
+- Completed graph remains available for subsequent retrieval.
+
+## 19. Final report
+
+Report actual:
+
+1. Files created or modified.
+2. Functions implemented.
+3. Pilot and full run IDs.
+4. Document and episode counts.
+5. Semantic entity and relationship counts.
+6. Structural relationship counts.
+7. Vector counts and dimensions.
+8. Temporal and invalidated relationship counts.
+9. Ingestion durations.
+10. Model requests and token consumption.
+11. Throttling, retries and schema validation failures.
+12. Source provenance coverage.
+13. Persistence and isolation verification.
+14. Test results.
+15. Known limitations and blockers.
+16. Report locations and reproduction commands.
+
+Execute the actual implementation and verification.
+
+Stop after Step 4.5.2. Do not proceed to Step 4.5.3 without explicit approval.

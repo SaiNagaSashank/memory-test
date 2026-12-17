@@ -28,6 +28,9 @@ services:
     <<: *neo4j
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env.setup}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_allowlist: apoc.coll.toSet,apoc.create.addLabels,apoc.merge.relationship
+      NEO4J_dbms_security_procedures_unrestricted: apoc.create.addLabels,apoc.merge.relationship
       NEO4J_server_memory_heap_initial__size: 256m
       NEO4J_server_memory_heap_max__size: 512m
       NEO4J_server_memory_pagecache_size: 256m

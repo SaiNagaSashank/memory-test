@@ -1,0 +1,16 @@
+graphiti_version: "0.32.1"
+llm_model: nvidia.nemotron-super-3-120b
+llm_region: us-east-1
+embedding_model: amazon.titan-embed-text-v2:0
+embedding_region: ap-south-1
+embedding_dimensions: 1024
+neo4j_database: neo4j
+neo4j_uri: bolt://127.0.0.1:7688
+max_coroutines: 1
+llm_pacing_seconds: 2.0
+embedding_pacing_seconds: 2.0
+total_attempts: 2
+max_tokens: 2048
+retrieval_strategy: edge_hybrid_rrf
+retrieval_limit: 5
+episode_batch_size: 1

@@ -1,0 +1,15 @@
+mem0_version: "2.2.1"
+llm_model: nvidia.nemotron-super-3-120b
+llm_region: us-east-1
+embedding_model: amazon.titan-embed-text-v2:0
+embedding_region: ap-south-1
+embedding_dimensions: 1024
+collection_prefix: mem0-eval
+namespace_prefix: mem0-eval
+history_directory: .cache/mem0-history
+llm_pacing_seconds: 2.0
+embedding_pacing_seconds: 2.0
+total_attempts: 2
+max_tokens: 1024
+retrieval_top_k: 5
+retrieval_max_top_k: 20
