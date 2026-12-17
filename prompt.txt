@@ -1,384 +1,360 @@
-# Task: Implement and Verify Graphiti Ingestion from SeaweedFS
+# Task: Implement Graphiti Retrieval and Knowledge Graph Inspection
 
-## 1. Project context
+## 1. Current status
 
-We are building a comparative agent-memory evaluation POC using Cognee, Mem0 and Graphiti with OpenCode as the common harness.
+Step 4.5.2 is complete.
 
-Completed phases:
+Existing full ingestion run: `graphiti-full-20261217-a709d53e`
 
-- NovaCart dataset: 71 source documents and 50 evaluation cases.
-- Infrastructure setup.
-- Common memory provider interface.
-- SeaweedFS integration.
-- Complete Cognee integration.
-- Complete Mem0 integration.
-- Step 4.5.1: Graphiti configuration and compatibility.
+Verified results:
 
-Graphiti compatibility has been verified through native episode ingestion, entity and relationship extraction, temporal fact invalidation, vector persistence, native RRF search and cross-process retrieval.
+- Documents and episodes: 71/71.
+- Semantic entities: 109.
+- Semantic relationships: 107.
+- Structural MENTIONS relationships: 251.
+- Stored vectors: 216.
+- Embedding dimensions: 1024.
+- Native invalidated relationships: 4.
+- Source traceability: 71/71.
+- Cross-process persistence and dataset isolation verified.
 
-Complete only Step 4.5.2.
+Complete only Step 4.5.3.
 
-## 2. Approved configuration
-
-| Component | Configuration |
-|---|---|
-| Graphiti | graphiti-core 0.32.1 |
-| LLM | nvidia.nemotron-super-3-120b |
-| LLM region | us-east-1 |
-| Embedding | amazon.titan-embed-text-v2:0 |
-| Embedding region | ap-south-1 |
-| Embedding dimensions | 1024 |
-| Authentication | Existing separate Bedrock bearer tokens |
-| Graph database | Dedicated Graphiti Neo4j instance |
-| Vector storage | Neo4j |
-| Retrieval | Native RRF |
-| Object store | SeaweedFS |
-| Python | Existing 3.11.9 virtual environment |
-
-Reuse the existing verified Bedrock adapters, request pacing, retry handling and instrumentation.
-
-Do not introduce another LLM, embedding model or reranking model.
-
-## 3. Mandatory execution instructions
+## 2. Implementation instructions
 
 This is an implementation task, not a planning task.
 
-You have explicit approval to modify relevant project files, execute commands, run tests and invoke the configured Bedrock models.
+Inspect the existing repository, implement the required functionality, execute tests and verify actual retrieval.
 
-Briefly inspect existing implementations and execute the required work.
+Reuse the existing Graphiti configuration, Bedrock adapters, common provider interface and persisted ingestion.
 
-Reuse completed functionality rather than duplicating it.
+Do not duplicate completed functionality.
 
-Do not return only an inspection summary.
+## 3. Files to create or modify
 
-## 4. Files to create or modify
+- `src/providers/graphiti_provider.py`
+- `configs/graphiti.yaml`
+- `scripts/search_graphiti.py`
+- `scripts/inspect_graphiti.py`
+- `tests/test_graphiti_retrieval.py`
+- `tests/test_graphiti_inspection.py`
+- README.md
 
-```text
-src/
-└── providers/
-    ├── graphiti_provider.py
-    └── registry.py
+## 4. Reopen persisted memory
 
-scripts/
-└── ingest_graphiti.py
+Implement or verify initialization against an existing completed Graphiti run.
 
-tests/
-├── test_graphiti_provider.py
-└── test_graphiti_ingestion.py
+- Resolve the correct Neo4j instance and Graphiti group ID.
+- Validate the completed ingestion report.
+- Preserve the existing graph and episode data.
+- Reject incomplete or invalid runs by default.
+- Support retrieval after Python process restarts.
+- Never trigger episode re-ingestion when opening a completed run.
 
-configs/
-└── graphiti.yaml
-```
+Do not connect to Cognee's Neo4j instances.
 
-Update README where necessary.
+## 5. Implement native retrieval
 
-Reuse:
+Complete the common provider's asynchronous `search()` operation using the installed Graphiti 0.32.1 APIs.
 
-- `src/providers/graphiti_config.py`
-- `src/providers/graphiti_bedrock.py`
-- `src/providers/base.py`
-- `src/providers/models.py`
-- `src/models/bedrock_client.py`
-- `src/storage/artifact_manager.py`
-- `scripts/verify_graphiti.py`
+Use native RRF retrieval as the default strategy.
 
-Review Cognee and Mem0 ingestion implementations to maintain comparable measurement boundaries.
-
-## 5. Implement GraphitiProvider
-
-Implement the existing asynchronous common memory provider interface.
-
-Focus on:
-
-- `initialize()` — Initialize Graphiti and required connections.
-- `ingest()` — Process documents through Graphiti's native episode-ingestion pipeline.
-- `health_check()` — Verify required components.
-- `close()` — Release resources.
-
-Explicitly report unimplemented capabilities for operations outside this phase.
-
-Do not implement advanced retrieval or complete graph inspection yet.
-
-## 6. Native episode ingestion
-
-Use the installed Graphiti version's supported episode-ingestion APIs.
-
-Represent each source document as an episode with:
-
-- Stable source document ID.
-- Original document content.
-- Original source timestamp.
-- Source category.
-- Source description.
-- SeaweedFS object reference.
-- Evaluation group or namespace.
+Investigate additional supported graph retrieval and temporal filtering strategies.
 
 Requirements:
 
-- Preserve the original content.
-- Use native entity and relationship extraction.
-- Use native relationship resolution and temporal invalidation.
-- Retain native Graphiti processing behaviour.
-- Do not manually generate entities or relationships.
-- Do not manually resolve conflicting facts.
-- Do not manually invalidate historical relationships.
+- Accept query and configurable top_k.
+- Return standardized SearchResponse and SearchResult models.
+- Preserve native result IDs, content and ranks.
+- Preserve native scores where available.
+- Preserve semantic relationship evidence.
+- Preserve source episode IDs and original source document references.
+- Preserve original timestamps.
+- Include available validity and invalidation timestamps.
+- Keep retrieved evidence separate from generated answers.
+- Handle empty results and operational errors.
 
-Inspect the installed SDK before selecting API parameters.
+Do not fabricate numeric scores or provenance.
 
-## 7. SeaweedFS source handling
+Do not introduce another LLM, embedding model or reranking model.
 
-Retrieve the approved NovaCart source documents through the existing artifact manager.
+## 6. Temporal retrieval
 
-Preserve:
+Graphiti's compatibility probe demonstrated that native RRF search can return invalidated historical facts even for current-state queries.
 
-- Document IDs.
-- Original content.
-- Original timestamps.
-- Categories.
-- SHA-256 checksums.
-- Source object URIs.
+Investigate and expose supported native retrieval modes for:
 
-Use exactly the same source content and deterministic chronological order as the completed Cognee and Mem0 runs.
+- Unfiltered historical and current evidence.
+- Current valid facts.
+- Facts valid at a specified historical reference time, where supported.
 
-Record actual ingestion order and batching strategy.
+Use the installed SDK's supported temporal filters wherever possible.
 
-Never ingest private evaluation cases, expected answers, reference implementations or hidden tests.
+If application-level filtering is necessary:
 
-## 8. Temporal correctness
+- Clearly distinguish it from native retrieval.
+- Use only persisted temporal metadata.
+- Document its exact behaviour.
+- Expose it as a separate retrieval strategy.
 
-This is particularly important for Graphiti.
+Do not manually correct facts, edit relationship validity, or infer missing timestamps.
 
-- Use the original source timestamp as the episode reference time.
-- Do not use the current ingestion time as the historical event time.
-- Distinguish event validity timestamps from database creation timestamps.
-- Preserve original facts and subsequent requirement changes.
-- Capture actual validity and invalidation properties.
-- Record native treatment of conflicting facts.
+Do not select retrieval configurations using private evaluation answers.
 
-Native RRF search returned invalidated facts during the compatibility probe. Preserve this observation for later evaluation rather than correcting it manually.
-
-## 9. Evaluation isolation
-
-Create distinct pilot and full evaluation scopes.
-
-Verify actual isolation of:
-
-- Episodes.
-- Entity nodes.
-- Relationships.
-- Communities or other native graph structures, where applicable.
-- Search results.
-
-Never connect to Cognee's Neo4j instances or modify Mem0's Qdrant collections.
-
-If shared entities or relationships can influence later runs, use a clean dedicated Graphiti graph instance after verifying the need.
-
-Preserve previous pilot and compatibility evidence.
-
-Do not globally reset Neo4j.
-
-## 10. Ingestion instrumentation
+## 7. Retrieval instrumentation
 
 Capture actual:
 
-- Source retrieval duration.
-- Provider initialization duration.
-- Episode processing duration.
-- Time until memory becomes searchable.
-- End-to-end ingestion duration.
-- Documents submitted, processed and failed.
-- LLM request counts.
-- LLM input and output tokens.
-- Embedding request counts.
-- Embedding input tokens.
+- Evaluation run ID.
+- Retrieval strategy.
+- Requested and returned result counts.
+- Cold initialization duration.
+- Warm retrieval latency.
+- LLM request count.
+- Embedding request count.
+- Available token consumption.
 - Throttles and retries.
-- Structured response validation failures.
-- Request pacing wait.
-- Retry wait.
-- Episode counts.
-- Semantic entity counts.
-- Semantic relationship counts.
-- Structural relationship counts.
-- Stored vector counts and dimensions.
-- Temporal relationship counts.
-- Invalidated relationship counts.
+- Request pacing and retry waiting time.
+- Retrieved context size.
+- Source references.
+- Current and invalidated fact counts in retrieved results.
+- Errors.
+
+Reuse existing model instrumentation.
+
+Use comparable measurement boundaries to Cognee and Mem0.
+
+Represent unavailable measurements as unknown, not zero.
+
+## 8. Knowledge graph inspection
+
+Complete the provider's `inspect()` operation.
+
+Retrieve actual persisted graph data within the selected evaluation scope.
+
+Include:
+
+### Episodes
+
+- Episode ID.
+- Original source document ID.
+- Source URI.
+- Original reference timestamp.
+- Available source metadata.
+
+### Entities
+
+- Entity ID.
+- Entity name and type.
+- Available properties.
+- Source episode references.
+
+### Semantic relationships
+
+- Relationship ID.
+- Source and target entity IDs.
+- Relationship name and fact text.
+- Source episode references.
+- Available creation timestamp.
+- Validity start and end timestamps.
+- Invalidation timestamp.
+- Current or historical status, where determinable.
+
+### Structural relationships
+
+- Episode-to-entity MENTIONS relationships.
+- Other native bookkeeping relationships, where present.
+
+### Summary
+
+- Episode count.
+- Semantic entity count.
+- Semantic relationship count.
+- Structural relationship count.
+- Stored vector count and dimensions.
 - Source provenance coverage.
+- Temporal and invalidated relationship counts.
 
-Use monotonic timers and comparable measurement boundaries.
+Do not count structural relationships as extracted business knowledge.
 
-Distinguish unknown measurements from zero values.
+Graph inspection must not require LLM or embedding requests.
 
-Do not include verification-query model usage in ingestion-only metrics.
+## 9. Graph JSON export
 
-## 11. Ingestion CLI
+Create a structured graph export for the future Streamlit and PyVis dashboard.
 
-Create `scripts/ingest_graphiti.py` supporting:
+Include:
 
-- `--pilot`: Six architecture documents.
-- `--full`: All 71 source documents.
-- `--run-id`: Explicit run identifier.
-- `--verify-only`: Verify existing ingestion without rebuilding memory.
+- Run and group identifiers.
+- Nodes and edges.
+- Semantic and structural relationship classifications.
+- Source references.
+- Temporal validity properties.
+- Full graph summary.
+- Export timestamp.
 
-Implement guarded resume only if safe checkpoint recovery can be established.
+Ensure all exported edges reference valid nodes.
 
-Display ingestion progress including:
+Support optional graph filtering by entity, relationship type and temporal status.
 
-- Documents completed.
-- Current source ID.
-- Elapsed time.
-- Model requests.
-- Errors and retries.
+If visualization limits are applied, distinguish displayed counts from full graph counts.
 
-Prevent accidental duplicate episode ingestion.
+Do not implement the dashboard yet.
 
-Save structured reports locally under `results/` and through the existing SeaweedFS artifact manager.
+## 10. CLI implementation
 
-## 12. Pilot ingestion
+Create `scripts/search_graphiti.py` with arguments equivalent to:
 
-Execute a fresh isolated six-document pilot.
+```powershell
+.\.venv\Scripts\python.exe scripts\search_graphiti.py --run-id graphiti-full-20261217-a709d53e --query "What happens when a payment fails?" --top-k 5
+```
 
-Verify:
+Support:
 
-- Six documents successfully processed.
-- Six source episodes traceable to their original documents.
-- Actual semantic entities and relationships persisted.
-- Actual 1024-dimensional vectors persisted.
-- Native basic retrieval works.
-- Source references are preserved.
-- Ingestion metrics are captured.
-- Memory persists across Python process restarts.
-- Dataset isolation is verified.
+- Existing run selection.
+- Query input.
+- Retrieval strategy selection.
+- Top-k configuration.
+- Optional historical reference time.
+- Human-readable and JSON outputs.
+- Public-source smoke queries.
+- Optional artifact persistence.
 
-If the pilot fails, investigate the exact error and attempt a reasonable fix.
+Create `scripts/inspect_graphiti.py` supporting:
 
-Do not start full ingestion until the pilot passes.
+```powershell
+.\.venv\Scripts\python.exe scripts\inspect_graphiti.py --run-id graphiti-full-20261217-a709d53e --summary
+```
 
-## 13. Full dataset ingestion
+And:
 
-After the pilot succeeds, create a fresh isolated full evaluation run.
+```powershell
+.\.venv\Scripts\python.exe scripts\inspect_graphiti.py --run-id graphiti-full-20261217-a709d53e --export-json results/graphiti-knowledge-graph.json
+```
 
-| Category | Documents |
-|---|---:|
-| Architecture | 6 |
-| Conversations | 20 |
-| Decisions | 10 |
-| Bugs | 10 |
-| Updates | 10 |
-| Distractors | 15 |
-| Total | 71 |
+Document the actual supported arguments.
 
-Process all documents in chronological order.
+## 11. Safe scoped reset
 
-Verify:
+Implement reset only if safe group-scoped deletion is supported and verified.
 
-- All 71 source documents processed successfully.
-- All expected source episodes are traceable.
-- Persisted graph entities and relationships.
-- Correct embedding dimensions.
-- Available native temporal annotations and invalidations.
-- Basic retrieval across source categories.
-- Cross-process persistence.
-- Isolation from pilot and compatibility data.
+- Never delete the completed full NovaCart run.
+- Never delete the completed pilot.
+- Never modify Cognee's graph databases.
+- Never perform global Neo4j deletion.
+- Test reset only against disposable isolated resources.
 
-Preserve the completed graph for Step 4.5.3.
+If safe reset cannot be guaranteed, explicitly report it as unsupported.
 
-Do not include pilot measurements in full-run metrics.
+## 12. Live smoke tests
 
-## 14. Failure handling
+Reuse the same public-source smoke queries used for Cognee and Mem0 where applicable.
 
-- Validate both Bedrock credentials before starting.
-- Preserve existing request pacing and bounded retries.
-- Handle malformed structured responses through the verified adapter.
-- Record recovered validation failures.
-- Preserve failed and partial runs.
-- Resume only after confirming checkpoint and graph state consistency.
-- Never duplicate partially committed episodes.
-- Do not automatically restart the full corpus after a failure.
-- Stop safely if credentials expire or repeated errors exceed the configured retry budget.
+Cover:
 
-## 15. Testing
+1. Cross-session recall.
+2. Multi-hop service dependencies.
+3. Retrieval with distracting information.
+4. Historical bug resolutions.
+5. Changed and conflicting requirements.
+
+Additionally, compare current and historical retrieval using a small number of public-source temporal queries.
+
+Capture evidence, source references, latency and available tokens.
+
+Reuse initialized providers across queries.
+
+Record cold initialization separately.
+
+Verify that retrieval does not modify the existing memory graph.
+
+These are functionality checks, not formal benchmark scores.
+
+Do not access private evaluation questions or expected answers.
+
+## 13. Testing
 
 Implement unit tests for:
 
-- Provider initialization.
-- Document validation.
-- Episode configuration.
-- Chronological ordering.
-- Original timestamp preservation.
+- Retrieval response normalization.
+- Native ranking and score preservation.
+- Top-k handling.
 - Source provenance.
-- Native ingestion completion.
+- Temporal metadata preservation.
+- Temporal filtering boundaries.
+- Empty results and failures.
 - Timing and token reporting.
-- Error handling.
-- Graph scope isolation.
-- Duplicate episode prevention.
-- Partial-run recovery.
+- Graph inspection.
+- JSON export integrity.
+- Group isolation.
+- Reset safety.
 
-Use `RUN_GRAPHITI_INTEGRATION=1` for live verification.
+Use `RUN_GRAPHITI_INTEGRATION=1` for live verification against the completed run.
 
-Run relevant existing regression tests and pip check.
+Run relevant repository regression tests and pip check.
 
-Avoid unnecessary repeated ingestion or model requests.
+Do not repeat ingestion during testing.
 
-## 16. Fair benchmarking requirements
+Report skipped tests separately.
 
-- Use the same source content, models, regional endpoints and comparable request pacing as Cognee and Mem0.
-- Preserve Graphiti's native temporal and graph-processing behaviour.
-- Do not introduce artificial relationships or manually resolve conflicts.
-- Distinguish semantic graph relationships from internal bookkeeping relationships.
-- Do not equate graph size or vector counts with memory quality.
-- Document whether vector retrieval uses stored-vector cosine similarity or a native vector index.
-- Do not tune against private evaluation questions or answers.
+## 14. Fair benchmarking requirements
 
-## 17. Restrictions
+- Preserve Graphiti's native retrieval behaviour.
+- Keep the default native retrieval results separate from optional temporal filtering.
+- Use the same model IDs, model regions and comparable retrieval budgets as other providers.
+- Document framework-specific retrieval capabilities.
+- Do not optimize against hidden test answers.
+- Do not interpret graph size as proof of superior memory intelligence.
+
+## 15. Restrictions
 
 Do not:
 
+- Re-ingest NovaCart.
+- Regenerate existing vectors.
+- Modify persisted facts to improve retrieval.
+- Change approved models or databases.
 - Modify completed Cognee or Mem0 runs.
-- Change approved models or database backends.
-- Modify the NovaCart dataset.
-- Implement advanced Graphiti retrieval or complete graph inspection.
+- Access private evaluation ground truth.
 - Implement OpenCode integration.
-- Calculate formal evaluation scores.
+- Calculate formal benchmark scores.
 - Implement Streamlit.
 - Expose credentials.
-- Perform destructive global database operations.
 
-## 18. Acceptance criteria
+## 16. Acceptance criteria
 
-- GraphitiProvider ingestion implemented.
-- Six-document pilot passes.
-- All 71 source documents processed in a separate full run.
-- Episodes, entities, relationships and vectors persist.
-- Original episode timestamps are preserved.
-- Native temporal invalidation behaviour is recorded.
-- Source provenance is verified.
-- Searchable memory is verified.
-- Ingestion measurements are captured.
+- Existing completed Graphiti run can be reopened.
+- Native RRF retrieval is operational.
+- Standardized evidence responses are returned.
+- Temporal retrieval behaviour is verified and documented.
+- Source episode references are preserved.
+- Retrieval latency and available token usage are recorded.
+- Knowledge graph inspection is operational.
+- Graph JSON export contains valid nodes and edges.
+- Graph inspection requires no model calls.
 - Dataset isolation is verified.
+- Existing 71 episodes remain intact.
 - Unit and live integration tests pass.
-- Completed graph remains available for subsequent retrieval.
 
-## 19. Final report
+## 17. Final report
 
 Report actual:
 
 1. Files created or modified.
 2. Functions implemented.
-3. Pilot and full run IDs.
-4. Document and episode counts.
-5. Semantic entity and relationship counts.
-6. Structural relationship counts.
-7. Vector counts and dimensions.
-8. Temporal and invalidated relationship counts.
-9. Ingestion durations.
-10. Model requests and token consumption.
-11. Throttling, retries and schema validation failures.
-12. Source provenance coverage.
-13. Persistence and isolation verification.
-14. Test results.
-15. Known limitations and blockers.
-16. Report locations and reproduction commands.
+3. Supported native retrieval strategies.
+4. Temporal retrieval capabilities and limitations.
+5. Sample retrieved evidence and source references.
+6. Cold initialization and warm retrieval latency.
+7. Available token consumption.
+8. Graph node and relationship counts.
+9. Temporal and invalidated relationship statistics.
+10. Export locations.
+11. Dataset isolation findings.
+12. Actual test results.
+13. Known limitations and blockers.
+14. Reproduction commands.
 
 Execute the actual implementation and verification.
 
-Stop after Step 4.5.2. Do not proceed to Step 4.5.3 without explicit approval.
+Stop after Step 4.5.3. Do not proceed to OpenCode integration without explicit approval.

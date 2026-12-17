@@ -57,9 +57,12 @@ def test_unsupported_operations():
     provider = make_provider()
     with pytest.raises(ProviderStateError):
         asyncio.run(provider.ingest([doc("ARCH-01", 1)]))
-    with pytest.raises(ProviderError, match="Step 4.5.3"):
+    with pytest.raises(ProviderStateError):
         asyncio.run(provider.search("query", 5))
-    assert asyncio.run(provider.inspect()).capabilities.graph_entities is False
+    provider._ready = True
+    provider.graph = object()
+    with pytest.raises(ValueError, match="unsupported Graphiti retrieval strategy"):
+        asyncio.run(provider.search("query", 5, strategy="unsupported"))
     assert asyncio.run(provider.reset()).status == "unsupported"
 
 

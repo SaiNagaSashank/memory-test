@@ -13,4 +13,7 @@ total_attempts: 2
 max_tokens: 2048
 retrieval_strategy: edge_hybrid_rrf
 retrieval_limit: 5
+# Retrieval strategies: edge_hybrid_rrf, current_valid, valid_at.
+# Temporal strategies use Graphiti's native valid_at and invalid_at edge filters.
+# This file retains the ingestion and model settings of the completed runs.
 episode_batch_size: 1

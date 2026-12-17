@@ -110,10 +110,13 @@ async def verify_native_search(provider: GraphitiProvider, query: str) -> dict:
     started = perf_counter()
     edges = await provider.graph.search(query, group_ids=[provider.config.namespace],
                                         num_results=provider.settings.retrieval_limit)
+    if any(edge.group_id != provider.config.namespace for edge in edges):
+        raise ValueError("native Graphiti search returned a cross-scope relationship")
     return {"strategy": provider.settings.retrieval_strategy,
             "query": query, "duration_seconds": perf_counter() - started,
             "result_count": len(edges),
             "facts": [{"uuid": edge.uuid, "fact": edge.fact,
+                       "group_id": edge.group_id,
                        "source_episode_ids": edge.episodes,
                        "valid_at": str(edge.valid_at) if edge.valid_at else None,
                        "invalid_at": str(edge.invalid_at) if edge.invalid_at else None}
@@ -183,10 +186,23 @@ async def run(args) -> int:
             probe = await verify_native_search(provider, "What does NovaCart Order Service do?")
             if not probe["result_count"]:
                 raise ValueError("completed Graphiti run has no native search results")
+            category_queries = {
+                "architecture": "What are the NovaCart User Service customer ID prefix and membership levels?",
+                "conversations": "What is the inventory replay queue named?",
+                "decisions": "Why does Inventory Service use Redis for reservation locking?",
+                "bugs": "What was the fix for retrying permanent payment declines?",
+                "updates": "What changed in inventory reservation expiry?",
+                "distractors": "What is Maple Stationery maple-stock?",
+            }
+            category_retrieval = {}
+            if not args.pilot:
+                for category, text in category_queries.items():
+                    category_retrieval[category] = await verify_native_search(provider, text)
             verification = {"provider": "graphiti", "run_id": args.run_id, "status": "verified",
                             "verified_at": datetime.now(timezone.utc).isoformat(),
                             "cross_process_restart": True, "persistence": summary,
-                            "native_search": probe, "verification_request_metrics": _metrics(provider.graph)}
+                            "native_search": probe, "category_retrieval": category_retrieval,
+                            "verification_request_metrics": _metrics(provider.graph)}
             write_report(verify_path, verification)
             uploaded = manager.store_artifact("graphiti", args.run_id, "verification-report.json",
                                               verify_path.read_bytes(), content_type="application/json")

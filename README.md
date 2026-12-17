@@ -410,6 +410,64 @@ properties and native search. The dedicated database had zero nodes after
 scoped cleanup. The adapter creates no OpenAI clients and makes no additional
 reranking model requests.
 
+## Graphiti ingestion
+
+Step 4.5.2 adds `GraphitiProvider` and `scripts/ingest_graphiti.py`. The adapter
+uses native `Graphiti.add_episode` once per complete, manifest-verified
+SeaweedFS source, in the same timestamp and source-ID order as the completed
+Cognee and Mem0 runs. The episode name is the stable source ID; the native
+episode UUID, source URI, category, SHA-256, and original reference timestamp
+are recorded in the run report. Graphiti 0.32.1 treats the `uuid` argument to
+`add_episode` as an *existing* episode ID, so new episodes are created without
+it. Before each add, the adapter checks for the source name in the exact run
+group and refuses a duplicate. Each episode is checkpointed locally. Partial
+runs are preserved and are not automatically resumed because Graphiti can
+partially commit graph writes before a failed call returns.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ingest_graphiti.py --pilot --run-id graphiti-pilot-20261217-<unique-hex>
+.\.venv\Scripts\python.exe scripts\ingest_graphiti.py --pilot --run-id graphiti-pilot-20261217-<same-hex> --verify-only
+.\.venv\Scripts\python.exe scripts\ingest_graphiti.py --full --run-id graphiti-full-20261217-<unique-hex>
+.\.venv\Scripts\python.exe scripts\ingest_graphiti.py --full --run-id graphiti-full-20261217-<same-hex> --verify-only
+```
+
+The completed pilot is `graphiti-pilot-20261217-4b8cf4e7`: 6/6 episodes,
+23 semantic entities, 29 semantic relationships, 54 structural `MENTIONS`
+relationships, and 52 stored 1024-dimensional vectors. The completed full
+run is `graphiti-full-20261217-a709d53e`: 71/71 episodes, 109 semantic
+entities, 107 semantic relationships, 251 structural `MENTIONS`
+relationships, and 216 stored 1024-dimensional vectors. The full graph has
+107 relationships with validity times, 4 with native `invalid_at`, and 4 with
+`expired_at`. Both runs were reopened in separate Python processes. The
+verifier compared all persisted episode content hashes, source URIs, and
+original timestamps; it found zero cross-group relationships. Native RRF
+retrieval returned five scoped facts for each of six public category queries.
+
+The pilot used 4.492 seconds for initialization, 0.282 seconds to retrieve
+sources from SeaweedFS, and 472.617 seconds for episode processing; the
+end-to-end ingestion boundary was 481.643 seconds. The full run used 1.937,
+1.645, 1993.655, and 2001.308 seconds for those respective boundaries.
+Ingestion-only metrics exclude credential preflight and verification search.
+The pilot recorded 70 LLM requests, 111,239 LLM input tokens, 6,959 LLM
+output tokens, 170 embedding requests, and 1,033 embedding input tokens.
+The full run recorded 431 LLM requests, 823,360 LLM input tokens, 29,988 LLM
+output tokens, 724 embedding requests, and 4,708 embedding input tokens.
+There were no SDK retries; Graphiti's structured response validator recovered
+24 pilot and 113 full-run malformed outputs within its bounded retry. Throttle
+counts and retry wait times were unavailable. Each per-episode duration ends
+after persisted episode confirmation. Exact per-source native-search latency
+was not measured; batch search succeeded after processing and in new processes.
+
+Graphiti created and invalidated temporal relationships natively. Some
+invalidated facts are broad or surprising, so the report records their
+timestamps and episode IDs without treating invalidation as ground truth.
+The full graph and pilot graph remain available for the next phase. A failed
+earlier pilot attempt, `graphiti-pilot-20261217-7d52c36f`, is retained as
+diagnostic evidence; it processed zero sources after the SDK rejected a new
+UUID passed to `add_episode`. No global graph reset was performed. Retrieval
+and complete graph inspection on the common provider interface remain for
+Step 4.5.3.
+
 ## Evaluation comparison
 
 The evaluation compares complete memory framework configurations. Cognee uses
@@ -473,3 +531,20 @@ messages. Inspect service logs locally when diagnosing infrastructure failures.
 - [Titan embedding request format](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-embed-text.html)
 
 See `configs/setup-status.md` for actual execution results and unresolved blockers.
+# Graphiti retrieval and inspection (Step 4.5.3)
+
+The completed Graphiti run `graphiti-full-20261217-a709d53e` is opened read only from its validated ingestion report and the dedicated Neo4j endpoint on port 7688. The provider checks all persisted episode IDs, source hashes, URIs and original timestamps before search. The pilot run can be selected by its run ID. Opening either run never ingests episodes.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\search_graphiti.py --run-id graphiti-full-20261217-a709d53e --query "What happens when a payment fails?" --top-k 5
+.\.venv\Scripts\python.exe scripts\search_graphiti.py --run-id graphiti-full-20261217-a709d53e --smoke --output results/graphiti-retrieval-smoke.json
+.\.venv\Scripts\python.exe scripts\search_graphiti.py --run-id graphiti-full-20261217-a709d53e --query "inventory reservation expiry" --strategy valid_at --as-of 2026-04-07T12:00:00+00:00 --top-k 10
+.\.venv\Scripts\python.exe scripts\inspect_graphiti.py --run-id graphiti-full-20261217-a709d53e --summary
+.\.venv\Scripts\python.exe scripts\inspect_graphiti.py --run-id graphiti-full-20261217-a709d53e --export-json results/graphiti-knowledge-graph.json
+```
+
+`search_graphiti.py` accepts `--strategy edge_hybrid_rrf|current_valid|valid_at`, `--as-of` for `valid_at`, `--top-k` (1-100), `--json`, `--output`, and `--persist-artifact` (SeaweedFS). Search results are persisted relationship evidence, not generated answers. The default uses Graphiti's native edge hybrid BM25/vector RRF. Native `current_valid` and `valid_at` apply `valid_at <= reference` and `(invalid_at IS NULL OR invalid_at > reference)` before ranking. They use only the SDK's stored relationship timestamps; facts lacking `valid_at` are excluded. `expired_at` is reported but does not change historical validity selection. Native RRF without a temporal strategy can return invalidated facts. Graphiti returns native RRF scores through `search_`; scores are preserved, not recalculated. This adapter uses no additional model or reranker.
+
+`inspect_graphiti.py` accepts `--entity`, `--relationship-type`, and `--temporal-status current|historical|unknown` to filter graph export. The export includes full graph summary and separate displayed counts. `RELATES_TO` edges are semantic facts; `MENTIONS` and other native edges are structural. Inspection uses Neo4j reads only and makes no model calls. Scoped reset remains unsupported for retained completed runs.
+
+The five public-source smoke queries and temporal comparison are functionality checks, not formal benchmark scores. Model token counts remain unknown where Bedrock does not report usage. The inspection export is intended for a future dashboard; no dashboard is included in this step.
